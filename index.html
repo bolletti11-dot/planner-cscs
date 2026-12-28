@@ -23,7 +23,7 @@ h2{font-size:20px;margin:0}h3{font-size:16px;margin:0 0 10px}.muted{color:var(--
 .track{height:7px;background:#e9edf5;border-radius:20px;overflow:hidden;margin:8px 0 13px}.fill{height:100%;background:var(--green);width:0}
 button{cursor:pointer}.btn.primary{background:var(--blue);border-color:var(--blue);color:#fff}.btn.danger{color:#b42318}
 .actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}.actions .btn{flex:1}
-input,textarea,select{font:inherit;border:1px solid #d0d5dd;border-radius:10px;padding:11px;width:100%;background:white;color:var(--ink)}
+input,textarea,select{font:inherit;border:1px solid #d0d5dd;border-radius:10px;padding:11px;width:100%;max-width:100%;min-width:0;display:block;box-sizing:border-box;background:white;color:var(--ink)}\ninput[type="date"],input[type="month"],input[type="time"]{-webkit-appearance:none;appearance:none;min-height:44px;text-align:left;padding-right:10px;}
 .field{display:grid;gap:5px;margin:9px 0}.field label{font-size:13px;font-weight:650}.formgrid{display:grid;grid-template-columns:1fr 1fr;gap:8px}
 .event{padding:11px 0;border-top:1px solid var(--line);display:flex;gap:10px;justify-content:space-between}.event:first-child{border-top:0}.eventtitle{font-weight:650}.eventmeta{font-size:13px;color:var(--muted);margin-top:3px}
 .metric{background:#f8faff;border:1px solid var(--line);border-radius:12px;padding:11px}.metric strong{font-size:20px;display:block}.metric span{font-size:12px;color:var(--muted)}
@@ -46,7 +46,7 @@ input,textarea,select{font:inherit;border:1px solid #d0d5dd;border-radius:10px;p
   <div id="tasklist"></div>
   <div class="actions"><button class="btn" id="clearDay">Azzera questa giornata</button><button class="btn" id="todayBtn">Oggi</button></div>
  </div>
- <div class="panel"><h3>Eventi di questa giornata</h3><div id="dayEvents"></div><button class="btn primary" id="quickAddEvent">+ Aggiungi evento</button></div>
+ <div class="panel"><div id="dayEvents" class="hidden"></div><button class="btn primary" id="quickAddEvent">+ Aggiungi evento</button></div>
 </section>
 <section id="events" class="view hidden">
  <div class="panel"><h2>Nuovo evento</h2>
@@ -70,7 +70,7 @@ input,textarea,select{font:inherit;border:1px solid #d0d5dd;border-radius:10px;p
  <div style="margin-top:15px" id="statsList"></div>
  <p class="muted">Percentuale = completamenti registrati ÷ occorrenze previste nel mese. Gli eventi personali non entrano in questa percentuale.</p></div>
 </section>
-<p class="hint">I dati sono salvati localmente su questo iPhone/browser. Per sicurezza, usa lo stesso dispositivo e browser.</p>
+<p class="hint">Eventi e spunte vengono salvati automaticamente su questo iPhone/browser, anche quando chiudi l’app. Usa lo stesso dispositivo e browser.</p>
 </main>
 <script>
 const schedule=[
@@ -87,8 +87,6 @@ const chapters=Array.from({length:20},(_,i)=>({id:i+7,name:"Capitolo "+(i+7)}));
 const STORE="planner-cscs-v3";
 let data={checks:{},events:[],chapters:{}};
 try{data={...data,...JSON.parse(localStorage.getItem(STORE)||"{}")}}catch(e){}
-// Importa le eventuali spunte della vecchia versione nella settimana corrente.
-try{if(!localStorage.getItem(STORE)){const old=JSON.parse(localStorage.getItem("planner-cscs-checks-v1")||"{}");const now=new Date();const monday=new Date(now);monday.setHours(12,0,0,0);monday.setDate(now.getDate()-((now.getDay()+6)%7));Object.entries(old).forEach(([k,v])=>{const [oldDay,idx]=k.split("-").map(Number);if(v&&oldDay>=0&&oldDay<=6){const date=new Date(monday);date.setDate(monday.getDate()+oldDay);const key=date.toISOString().slice(0,10)+"-"+idx;data.checks[key]=true}});}}catch(e){}
 const $=id=>document.getElementById(id);
 const iso=d=>{let x=new Date(d.getTime()-d.getTimezoneOffset()*60000);return x.toISOString().slice(0,10)};
 const today=iso(new Date());$("selectedDate").value=today;$("eventDate").value=today;$("monthPick").value=today.slice(0,7);
@@ -97,12 +95,44 @@ function dateObj(s){return new Date(s+"T12:00:00")}
 function dow(s){return dateObj(s).getDay()}
 function tasksFor(s){return schedule[dow(s)]}
 function renderRoutine(){
- const s=$("selectedDate").value||today, tasks=tasksFor(s);$("daytitle").textContent=names[dow(s)]+" · "+dateObj(s).toLocaleDateString("it-IT",{day:"numeric",month:"long",year:"numeric"});
- let done=0;$("tasklist").innerHTML="";
- tasks.forEach((t,i)=>{let id=s+"-"+i,ok=!!data.checks[id];if(ok)done++;
- let row=document.createElement("label");row.className="task"+(ok?" done":"");let cb=document.createElement("input");cb.type="checkbox";cb.checked=ok;cb.onchange=()=>{data.checks[id]=cb.checked;persist();renderRoutine();renderStats()};
- let box=document.createElement("div");box.className="taskmain";let title=document.createElement("div");title.className="tasktitle";title.textContent=t[1];let time=document.createElement("div");time.className="time";time.textContent=t[0];box.append(title,time);row.append(cb,box);$("tasklist").append(row)});
- $("daycount").textContent=done+"/"+tasks.length+" completate";$("dayfill").style.width=(done/tasks.length*100)+"%";renderDayEvents(s);
+ const s=$("selectedDate").value||today, tasks=tasksFor(s);
+ $("daytitle").textContent=names[dow(s)]+" · "+dateObj(s).toLocaleDateString("it-IT",{day:"numeric",month:"long",year:"numeric"});
+ const dayEvents=data.events.filter(e=>e.date===s);
+ const agenda=[
+  ...tasks.map((t,i)=>({kind:"routine",index:i,time:t[0],title:t[1]})),
+  ...dayEvents.map(e=>({kind:"event",event:e,time:e.time||"99:99",title:e.title}))
+ ];
+ agenda.sort((a,b)=>{
+  const ta=/^\\d{2}:\\d{2}/.test(a.time)?a.time.slice(0,5):"99:99";
+  const tb=/^\\d{2}:\\d{2}/.test(b.time)?b.time.slice(0,5):"99:99";
+  return ta.localeCompare(tb);
+ });
+ let done=0;
+ $("tasklist").innerHTML="";
+ agenda.forEach(item=>{
+  let row=document.createElement("div");row.className="task";
+  if(item.kind==="routine"){
+   const id=s+"-"+item.index,ok=!!data.checks[id];if(ok)done++;row.className+=" "+(ok?"done":"");
+   let cb=document.createElement("input");cb.type="checkbox";cb.checked=ok;cb.setAttribute("aria-label","Completa "+item.title);
+   cb.onchange=()=>{data.checks[id]=cb.checked;persist();renderRoutine();renderStats()};
+   let box=document.createElement("div");box.className="taskmain";let title=document.createElement("div");title.className="tasktitle";title.textContent=item.title;
+   let time=document.createElement("div");time.className="time";time.textContent=item.time;
+   box.append(title,time);row.append(cb,box);
+  }else{
+   row.className+=" personal-event";
+   let marker=document.createElement("div");marker.textContent="📌";marker.setAttribute("aria-hidden","true");
+   let box=document.createElement("div");box.className="taskmain";
+   let title=document.createElement("div");title.className="tasktitle";title.textContent=item.title;
+   let time=document.createElement("div");time.className="time";time.textContent=item.event.time||"Orario non indicato";
+   if(item.event.notes){let note=document.createElement("div");note.className="time";note.textContent=item.event.notes;box.append(title,time,note)}else{box.append(title,time)}
+   let del=document.createElement("button");del.className="btn danger";del.textContent="Elimina";del.style.padding="6px 9px";del.onclick=()=>{data.events=data.events.filter(e=>e.id!==item.event.id);persist();renderRoutine();renderEvents()};
+   row.append(marker,box,del);
+  }
+  $("tasklist").append(row);
+ });
+ $("daycount").textContent=done+"/"+tasks.length+" attività completate";
+ $("dayfill").style.width=(done/tasks.length*100)+"%";
+ renderDayEvents(s);
 }
 function eventCard(e,withDate){let row=document.createElement("div");row.className="event";let left=document.createElement("div"),title=document.createElement("div");title.className="eventtitle";title.textContent=e.title;let meta=document.createElement("div");meta.className="eventmeta";meta.textContent=(withDate?dateObj(e.date).toLocaleDateString("it-IT")+" · ":"")+(e.time||"Orario non indicato")+(e.notes?" · "+e.notes:"");left.append(title,meta);let actions=document.createElement("div");let del=document.createElement("button");del.className="btn danger";del.textContent="Elimina";del.onclick=()=>{data.events=data.events.filter(x=>x.id!==e.id);persist();renderEvents();renderDayEvents($("selectedDate").value)};actions.append(del);row.append(left,actions);return row}
 function renderDayEvents(s){let es=data.events.filter(e=>e.date===s).sort((a,b)=>(a.time||"").localeCompare(b.time||""));$("dayEvents").innerHTML="";if(!es.length){$("dayEvents").textContent="Nessun evento per questa data.";return}es.forEach(e=>$("dayEvents").append(eventCard(e,false)))}
