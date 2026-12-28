@@ -42,13 +42,71 @@ input[type="date"],input[type="month"],input[type="time"]{-webkit-appearance:non
 @media(max-width:390px){.tabs button{font-size:10px;padding:9px 1px}.formgrid{grid-template-columns:1fr 1fr}.training-summary{gap:5px}.training-summary .metric strong{font-size:16px}}
 
 .toast{position:fixed;left:50%;bottom:calc(22px + env(safe-area-inset-bottom));transform:translate(-50%,18px);z-index:9999;background:#176b45;color:#fff;padding:12px 18px;border-radius:14px;box-shadow:0 8px 26px #0002;font-size:14px;font-weight:700;opacity:0;pointer-events:none;transition:opacity .22s ease,transform .22s ease;max-width:calc(100vw - 32px);text-align:center}.toast.show{opacity:1;transform:translate(-50%,0)}
+
+.app-header{display:flex;align-items:center;justify-content:space-between;gap:12px}
+.brand{min-width:0}.menu-toggle{width:44px;height:44px;flex:none;border:1px solid #ffffff55;border-radius:12px;background:#ffffff18;color:#fff;font-size:25px;line-height:1}
+.drawer-shade{position:fixed;inset:0;background:#10182880;z-index:1998;opacity:0;visibility:hidden;transition:.2s}
+.drawer-shade.open{opacity:1;visibility:visible}
+.side-drawer{position:fixed;z-index:1999;inset:0 auto 0 0;width:min(300px,84vw);background:#fff;box-shadow:10px 0 35px #10182825;transform:translateX(-105%);transition:transform .24s ease;padding:calc(18px + env(safe-area-inset-top)) 14px calc(18px + env(safe-area-inset-bottom));overflow-y:auto}
+.side-drawer.open{transform:translateX(0)}
+.drawer-head{display:flex;align-items:center;justify-content:space-between;padding:5px 5px 18px;font-size:18px;color:#172554}
+.drawer-close{border:0;background:#f1f3f8;border-radius:10px;width:36px;height:36px;font-size:17px;color:#344054}
+.drawer-nav{display:grid;gap:8px}
+.drawer-nav button{display:flex;align-items:center;gap:13px;width:100%;padding:13px 12px;border:1px solid transparent;border-radius:13px;background:#f8faff;color:#344054;text-align:left;font-size:15px;font-weight:700}
+.drawer-nav .tab-icon{width:30px;text-align:center;font-size:22px}
+.drawer-nav button[data-tab="routine"]{background:#e8f2ff;color:#205a9c;border-color:#cfe3ff}
+.drawer-nav button[data-tab="events"]{background:#fff0df;color:#99500c;border-color:#ffdfb8}
+.drawer-nav button[data-tab="study"]{background:#f1eaff;color:#6942a1;border-color:#dfd0ff}
+.drawer-nav button[data-tab="training"]{background:#e4f6ec;color:#176b45;border-color:#c6ebd5}
+.drawer-nav button[data-tab="stats"]{background:#ffe9f0;color:#a6385d;border-color:#ffd0df}
+.drawer-nav button[data-tab="calendar"]{background:#e8f4f4;color:#236b70;border-color:#cde8e8}
+.drawer-nav button.active{box-shadow:inset 0 0 0 2px currentColor}
+.calendar-grid{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:5px;text-align:center}
+.calendar-weekday{font-size:11px;font-weight:750;color:var(--muted);padding:7px 0}
+.calendar-day{min-height:54px;border:1px solid transparent;border-radius:11px;background:#f8faff;color:var(--ink);display:flex;flex-direction:column;align-items:center;justify-content:flex-start;padding:7px 2px 5px;gap:5px;font-size:13px}
+.calendar-day.outside{opacity:.28;background:transparent}
+.calendar-day.selected{border-color:var(--blue);background:#eef2ff;color:var(--blue);font-weight:800}
+.calendar-day.today .day-number{background:#172554;color:#fff;border-radius:50%;width:23px;height:23px;display:grid;place-items:center}
+.calendar-dots{display:flex;justify-content:center;gap:3px;min-height:6px;max-width:100%;flex-wrap:wrap}
+.calendar-dot{width:6px;height:6px;border-radius:50%;display:inline-block}
+.calendar-dot.high{background:#e05252}.calendar-dot.medium{background:#e9a23b}.calendar-dot.low{background:#399b70}
+.calendar-event{padding:11px 0;border-top:1px solid var(--line);display:flex;align-items:flex-start;gap:10px}
+.calendar-event:first-child{border-top:0}
+.calendar-event .priority{margin-top:5px}
+
 </style></head>
 <body>
-<header><h1>My Planner</h1><p>“Small steps every day lead to big results.”</p></header>
+<header class="app-header"><div class="brand"><h1>My Planner</h1><p>“Small steps every day lead to big results.”</p></div><button id="menuToggle" class="menu-toggle" aria-label="Open navigation menu" aria-expanded="false">☰</button></header>
+<div id="drawerShade" class="drawer-shade"></div>
+<aside id="sideDrawer" class="side-drawer" aria-label="Main navigation">
+ <div class="drawer-head"><strong>My Planner</strong><button id="menuClose" class="drawer-close" aria-label="Close menu">✕</button></div>
+ <nav class="drawer-nav" aria-label="Sections">
+  <button data-tab="calendar"><span class="tab-icon">📅</span><span>Calendar</span></button>
+  <button data-tab="routine" class="active"><span class="tab-icon">🗓️</span><span>Routine</span></button>
+  <button data-tab="events"><span class="tab-icon">🎉</span><span>Events</span></button>
+  <button data-tab="study"><span class="tab-icon">📚</span><span>CSCS</span></button>
+  <button data-tab="training"><span class="tab-icon">🏋️</span><span>Training</span></button>
+  <button data-tab="stats"><span class="tab-icon">📊</span><span>Stats</span></button>
+ </nav>
+</aside>
 <main>
-<nav class="tabs" aria-label="Sections">
-<button data-tab="routine" class="active"><span class="tab-icon" aria-hidden="true">🗓️</span><span>Routine</span></button><button data-tab="events"><span class="tab-icon" aria-hidden="true">🎉</span><span>Events</span></button><button data-tab="study"><span class="tab-icon" aria-hidden="true">📚</span><span>CSCS</span></button><button data-tab="training"><span class="tab-icon" aria-hidden="true">🏋️</span><span>Training</span></button><button data-tab="stats"><span class="tab-icon" aria-hidden="true">📊</span><span>Stats</span></button>
-</nav>
+
+<section id="calendar" class="view hidden">
+ <div class="panel">
+  <div class="headrow"><h2>Calendar</h2><input id="calendarMonth" type="month" style="max-width:165px;margin:0"></div>
+  <div id="calendarGrid" class="calendar-grid" aria-label="Monthly calendar"></div>
+  <div class="muted" style="margin-top:12px;display:flex;gap:14px;flex-wrap:wrap">
+   <span><i class="legend-dot" style="background:#399b70"></i>Low</span>
+   <span><i class="legend-dot" style="background:#e9a23b"></i>Medium</span>
+   <span><i class="legend-dot" style="background:#e05252"></i>High</span>
+  </div>
+ </div>
+ <div class="panel">
+  <div class="headrow"><h3 id="calendarSelectedTitle">Selected day</h3><button class="btn primary" id="calendarAddEvent">+ Add event</button></div>
+  <div id="calendarDayEvents" class="muted"></div>
+ </div>
+</section>
+
 <section id="routine" class="view">
  <div class="panel">
   <div class="date-picker-row">
@@ -202,9 +260,9 @@ function eventCard(e,withDate){
  let actions=document.createElement("div");actions.style.display="flex";actions.style.alignItems="center";actions.style.gap="7px";
  let wrap=document.createElement("label");wrap.style.display="flex";wrap.style.alignItems="center";wrap.style.gap="4px";wrap.style.fontSize="11px";wrap.style.color="var(--muted)";
  let cb=document.createElement("input");cb.type="checkbox";cb.checked=!!e.completed;cb.style.width="20px";cb.style.height="20px";cb.style.accentColor="var(--green)";cb.setAttribute("aria-label","Mark event as completed: "+e.title);
- cb.onchange=()=>{const ev=data.events.find(x=>x.id===e.id);if(ev)ev.completed=cb.checked;persist();renderEvents();renderDayEvents($("selectedDate").value);renderRoutine();};
+ cb.onchange=()=>{const ev=data.events.find(x=>x.id===e.id);if(ev)ev.completed=cb.checked;persist();renderEvents();renderDayEvents($("selectedDate").value);renderRoutine();renderCalendar();};
  let doneLabel=document.createElement("span");doneLabel.textContent="Done";wrap.append(cb,doneLabel);
- let del=document.createElement("button");del.className="btn danger";del.textContent="Delete";del.onclick=()=>{data.events=data.events.filter(x=>x.id!==e.id);persist();renderEvents();renderDayEvents($("selectedDate").value);renderRoutine()};
+ let del=document.createElement("button");del.className="btn danger";del.textContent="Delete";del.onclick=()=>{data.events=data.events.filter(x=>x.id!==e.id);persist();renderEvents();renderDayEvents($("selectedDate").value);renderRoutine();renderCalendar()};
  actions.append(wrap,del);row.append(left,actions);return row;
 }
 function renderDayEvents(s){let es=data.events.filter(e=>e.date===s).sort((a,b)=>(a.time||"").localeCompare(b.time||""));$("dayEvents").innerHTML="";if(!es.length){$("dayEvents").textContent="No events for this date.";return}es.forEach(e=>$("dayEvents").append(eventCard(e,false)))}
@@ -214,7 +272,7 @@ function showToast(message){
  const toast=$("toast");toast.textContent=message;toast.classList.add("show");
  clearTimeout(toastTimer);toastTimer=setTimeout(()=>toast.classList.remove("show"),2600);
 }
-$("eventForm").onsubmit=e=>{e.preventDefault();data.events.push({id:String(Date.now()),title:$("eventTitle").value.trim(),date:$("eventDate").value,time:$("eventTime").value,priority:$("eventPriority").value,notes:$("eventNotes").value.trim()});persist();$("eventForm").reset();$("eventPriority").value="medium";$("eventDate").value=$("selectedDate").value||today;renderEvents();renderDayEvents($("selectedDate").value);showToast("Event added to your planner!");}
+$("eventForm").onsubmit=e=>{e.preventDefault();data.events.push({id:String(Date.now()),title:$("eventTitle").value.trim(),date:$("eventDate").value,time:$("eventTime").value,priority:$("eventPriority").value,notes:$("eventNotes").value.trim()});persist();$("eventForm").reset();$("eventPriority").value="medium";$("eventDate").value=$("selectedDate").value||today;renderEvents();renderDayEvents($("selectedDate").value);renderCalendar();showToast("Event added to your planner!");}
 function renderChapters(){
  let counts={"Not started":0,"In progress":0,"Completed":0},pages={"Not started":0,"In progress":0,"Completed":0};
  let el=$("chapters");el.innerHTML="";
@@ -408,11 +466,74 @@ function renderStats(){
  });
  $("totalDone").textContent=totDone;$("totalPlanned").textContent=totPlan;
 }
-document.querySelectorAll(".tabs button").forEach(b=>b.onclick=()=>{document.querySelectorAll(".tabs button").forEach(x=>x.classList.toggle("active",x===b));document.querySelectorAll(".view").forEach(v=>v.classList.toggle("hidden",v.id!==b.dataset.tab));if(b.dataset.tab==="stats")renderStats();if(b.dataset.tab==="training")renderTraining()});
+function closeDrawer(){ $("sideDrawer").classList.remove("open");$("drawerShade").classList.remove("open");$("menuToggle").setAttribute("aria-expanded","false");}
+function openDrawer(){ $("sideDrawer").classList.add("open");$("drawerShade").classList.add("open");$("menuToggle").setAttribute("aria-expanded","true");}
+$("menuToggle").onclick=openDrawer;$("menuClose").onclick=closeDrawer;$("drawerShade").onclick=closeDrawer;
+
+function renderCalendar(){
+ const month=$("calendarMonth").value||today.slice(0,7);
+ const [yy,mm]=month.split("-").map(Number);
+ const first=new Date(yy,mm-1,1);
+ const offset=(first.getDay()+6)%7; // Monday-first
+ const days=new Date(yy,mm,0).getDate();
+ const total=Math.ceil((offset+days)/7)*7;
+ const selected=$("calendarSelectedDate")||null;
+ let chosen=window.calendarChosenDate||today;
+ if(!chosen.startsWith(month))chosen=month+"-01";
+ window.calendarChosenDate=chosen;
+ $("calendarGrid").innerHTML="";
+ ["Mon","Tue","Wed","Thu","Fri","Sat","Sun"].forEach(label=>{
+  const h=document.createElement("div");h.className="calendar-weekday";h.textContent=label;$("calendarGrid").append(h);
+ });
+ for(let i=0;i<total;i++){
+  const dayNum=i-offset+1;
+  const d=new Date(yy,mm-1,dayNum);
+  const key=iso(d);
+  const inMonth=dayNum>=1&&dayNum<=days;
+  const dayEvents=data.events.filter(e=>e.date===key);
+  const cell=document.createElement("button");cell.type="button";cell.className="calendar-day"+(!inMonth?" outside":"")+(key===chosen?" selected":"")+(key===today?" today":"");
+  const number=document.createElement("span");number.className="day-number";number.textContent=String(d.getDate());
+  const dots=document.createElement("span");dots.className="calendar-dots";
+  const priorities=["high","medium","low"];
+  priorities.forEach(priority=>{
+   const count=dayEvents.filter(e=>(e.priority||"medium")===priority).length;
+   for(let j=0;j<Math.min(count,3);j++){const dot=document.createElement("i");dot.className="calendar-dot "+priority;dots.append(dot);}
+  });
+  cell.append(number,dots);
+  cell.onclick=()=>{window.calendarChosenDate=key;if(key.slice(0,7)!== $("calendarMonth").value)$("calendarMonth").value=key.slice(0,7);renderCalendar();};
+  $("calendarGrid").append(cell);
+ }
+ $("calendarSelectedTitle").textContent=dateObj(chosen).toLocaleDateString("en-GB",{weekday:"long",day:"numeric",month:"long",year:"numeric"});
+ const list=$("calendarDayEvents");list.innerHTML="";
+ const dayEvents=data.events.filter(e=>e.date===chosen).sort((a,b)=>(a.time||"").localeCompare(b.time||""));
+ if(!dayEvents.length){list.textContent="No events for this date.";}
+ else dayEvents.forEach(e=>{
+  const row=document.createElement("div");row.className="calendar-event";
+  const pin=document.createElement("span");pin.textContent="📌";
+  const body=document.createElement("div");body.style.flex="1";body.style.minWidth="0";
+  const title=document.createElement("strong");title.textContent=e.title;
+  const meta=document.createElement("div");meta.className="muted";meta.textContent=(e.time||"Time not specified")+(e.notes?" · "+e.notes:"");
+  const pr=document.createElement("span");pr.className="priority "+(e.priority||"medium");pr.textContent=(e.priority==="high"?"High priority":e.priority==="low"?"Low priority":"Medium priority");
+  body.append(title,meta,pr);row.append(pin,body);list.append(row);
+ });
+}
+$("calendarMonth").value=today.slice(0,7);
+$("calendarMonth").onchange=()=>{window.calendarChosenDate=$("calendarMonth").value+"-01";renderCalendar();};
+$("calendarAddEvent").onclick=()=>{document.querySelector('.drawer-nav button[data-tab="events"]').click();$("eventDate").value=window.calendarChosenDate||today;$("eventTitle").focus();};
+
+document.querySelectorAll(".drawer-nav button").forEach(b=>b.onclick=()=>{
+ document.querySelectorAll(".drawer-nav button").forEach(x=>x.classList.toggle("active",x===b));
+ document.querySelectorAll(".view").forEach(v=>v.classList.toggle("hidden",v.id!==b.dataset.tab));
+ closeDrawer();
+ if(b.dataset.tab==="stats")renderStats();
+ if(b.dataset.tab==="training")renderTraining();
+ if(b.dataset.tab==="calendar")renderCalendar();
+});
+
 $("selectedDate").onchange=renderRoutine;
 function shiftSelectedDate(days){const d=dateObj($("selectedDate").value||today);d.setDate(d.getDate()+days);$("selectedDate").value=iso(d);renderRoutine();}
 $("prevDate").onclick=()=>shiftSelectedDate(-1);$("nextDate").onclick=()=>shiftSelectedDate(1);$("clearDay").onclick=()=>{let s=$("selectedDate").value;tasksFor(s).forEach((_,i)=>delete data.checks[s+"-"+i]);persist();renderRoutine();renderStats()};$("todayBtn").onclick=()=>{$("selectedDate").value=today;renderRoutine()};
 $("quickAddEvent").onclick=()=>{document.querySelector('[data-tab="events"]').click();$("eventDate").value=$("selectedDate").value;$("eventTitle").focus()};$("monthPick").onchange=renderStats;$("trainingMonth").value=today.slice(0,7);$("trainingMonth").onchange=renderTraining;$("trainingChartMode").onchange=renderTrainingChart;
-renderRoutine();renderEvents();renderChapters();renderStats();renderTraining();
+renderRoutine();renderEvents();renderChapters();renderStats();renderTraining();renderCalendar();
 if("serviceWorker"in navigator&&location.protocol.startsWith("http"))addEventListener("load",()=>navigator.serviceWorker.register("./sw.js").catch(()=>{}));
 </script><div id="toast" class="toast" role="status" aria-live="polite"></div></body></html>
