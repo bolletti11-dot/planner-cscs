@@ -1,83 +1,121 @@
 <!doctype html>
 <html lang="it">
 <head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="theme-color" content="#172554">
-<meta name="apple-mobile-web-app-capable" content="yes">
-<meta name="apple-mobile-web-app-status-bar-style" content="default">
-<meta name="apple-mobile-web-app-title" content="Planner">
-<link rel="manifest" href="manifest.webmanifest">
-<link rel="apple-touch-icon" href="icon-192.png">
-<title>Planner settimanale</title>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#172554"><meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default"><meta name="apple-mobile-web-app-title" content="Planner CSCS">
+<link rel="manifest" href="manifest.webmanifest"><link rel="apple-touch-icon" href="icon-192.png">
+<title>Planner CSCS</title>
 <style>
-:root{color-scheme:light;--ink:#172033;--muted:#667085;--line:#e5e7eb;--bg:#f4f6fb;--card:#fff;--blue:#2346a0;--green:#16834a}
+:root{color-scheme:light;--ink:#172033;--muted:#667085;--line:#e5e7eb;--bg:#f4f6fb;--card:#fff;--blue:#2346a0;--green:#16834a;--soft:#eef2ff}
 *{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:16px -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}
-header{background:#172554;color:white;padding:22px 18px 18px;padding-top:max(22px,env(safe-area-inset-top));}
-header h1{font-size:23px;margin:0 0 5px}header p{margin:0;color:#dbeafe;font-size:14px}
-main{max-width:680px;margin:auto;padding:16px 14px 40px}
-.daynav{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:5px;margin-bottom:15px}
-.daynav button{border:1px solid var(--line);border-radius:11px;background:white;padding:10px 0;color:var(--ink);font-weight:650;font-size:13px}
-.daynav button.active{background:var(--blue);color:white;border-color:var(--blue)}
-.panel{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:17px;box-shadow:0 3px 14px #1725540a}
-.panelhead{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:12px}
-h2{font-size:21px;margin:0}.count{font-size:13px;color:var(--muted);white-space:nowrap}
-.track{height:7px;background:#e9edf5;border-radius:20px;overflow:hidden;margin-bottom:15px}.fill{height:100%;width:0;background:var(--green);transition:width .2s}
-.task{display:flex;align-items:flex-start;gap:12px;padding:14px 0;border-top:1px solid var(--line)}
-.task:first-of-type{border-top:0}.task input{width:22px;height:22px;margin:1px 0 0;accent-color:var(--green);flex:none}
-.tasktext{min-width:0;flex:1}.tasktitle{font-weight:650;line-height:1.35}.time{font-size:13px;color:var(--muted);margin-top:4px}
-.task.done .tasktitle{text-decoration:line-through;color:#8992a3}
-.actions{display:flex;gap:9px;margin-top:16px}.actions button{border:1px solid var(--line);border-radius:11px;padding:11px 13px;background:white;font-weight:600;color:var(--ink)}
-.tip{font-size:12px;color:var(--muted);text-align:center;margin:15px 4px 0}
-@media(max-width:370px){.daynav{gap:3px}.daynav button{font-size:11px;padding:9px 0}}
-</style>
-</head>
+header{background:#172554;color:#fff;padding:20px 17px;padding-top:max(20px,env(safe-area-inset-top))}header h1{font-size:23px;margin:0 0 4px}header p{margin:0;color:#dbeafe;font-size:13px}
+main{max-width:720px;margin:auto;padding:14px 13px 42px}.tabs{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;margin-bottom:13px}
+.tabs button,.daynav button,.btn{border:1px solid var(--line);border-radius:11px;background:#fff;color:var(--ink);padding:10px 6px;font-weight:650;font-size:13px}
+.tabs button.active,.daynav button.active{background:var(--blue);color:#fff;border-color:var(--blue)}
+.panel{background:var(--card);border:1px solid var(--line);border-radius:17px;padding:15px;margin-bottom:12px;box-shadow:0 3px 14px #1725540a}
+h2{font-size:20px;margin:0}h3{font-size:16px;margin:0 0 10px}.muted{color:var(--muted);font-size:13px}
+.daynav{display:grid;grid-template-columns:repeat(7,1fr);gap:5px;margin:12px 0}.daynav button{padding:9px 0}
+.headrow{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:12px}
+.task{display:flex;align-items:flex-start;gap:11px;padding:13px 0;border-top:1px solid var(--line)}.task:first-child{border-top:0}
+.task input[type=checkbox]{width:21px;height:21px;accent-color:var(--green);flex:none;margin:1px 0}
+.taskmain{flex:1;min-width:0}.tasktitle{font-weight:650;line-height:1.35}.time{font-size:13px;color:var(--muted);margin-top:4px}.task.done .tasktitle{text-decoration:line-through;color:#8992a3}
+.track{height:7px;background:#e9edf5;border-radius:20px;overflow:hidden;margin:8px 0 13px}.fill{height:100%;background:var(--green);width:0}
+button{cursor:pointer}.btn.primary{background:var(--blue);border-color:var(--blue);color:#fff}.btn.danger{color:#b42318}
+.actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}.actions .btn{flex:1}
+input,textarea,select{font:inherit;border:1px solid #d0d5dd;border-radius:10px;padding:11px;width:100%;background:white;color:var(--ink)}
+.field{display:grid;gap:5px;margin:9px 0}.field label{font-size:13px;font-weight:650}.formgrid{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.event{padding:11px 0;border-top:1px solid var(--line);display:flex;gap:10px;justify-content:space-between}.event:first-child{border-top:0}.eventtitle{font-weight:650}.eventmeta{font-size:13px;color:var(--muted);margin-top:3px}
+.metric{background:#f8faff;border:1px solid var(--line);border-radius:12px;padding:11px}.metric strong{font-size:20px;display:block}.metric span{font-size:12px;color:var(--muted)}
+.chapter{padding:11px 0;border-top:1px solid var(--line)}.chapter:first-child{border-top:0}.chaptertop{display:flex;align-items:center;justify-content:space-between;gap:8px}.chaptertop strong{font-size:14px}.chapter select{width:auto;padding:7px;font-size:13px}
+.statrow{padding:12px 0;border-top:1px solid var(--line)}.statrow:first-child{border-top:0}.stathead{display:flex;justify-content:space-between;gap:8px;font-size:14px}.statbar{height:7px;background:#e9edf5;border-radius:20px;margin-top:7px;overflow:hidden}.statbar div{height:100%;background:var(--blue)}
+.hidden{display:none!important}.hint{text-align:center;font-size:12px;color:var(--muted);margin:12px 5px}
+@media(max-width:390px){.tabs button{font-size:11px;padding:9px 2px}.formgrid{grid-template-columns:1fr}}
+</style></head>
 <body>
-<header><h1>Il mio planner</h1><p>Studio CSCS · Allenamento · Lavoro · Recupero</p></header>
+<header><h1>Il mio Planner CSCS</h1><p>Routine · Eventi · Studio · Progressi mensili</p></header>
 <main>
-<nav class="daynav" id="daynav" aria-label="Giorni della settimana"></nav>
-<section class="panel">
- <div class="panelhead"><h2 id="daytitle">Lunedì</h2><span class="count" id="count"></span></div>
- <div class="track"><div class="fill" id="fill"></div></div>
- <div id="tasks"></div>
- <div class="actions"><button id="reset">Azzera il giorno</button><button id="today">Vai a oggi</button></div>
+<nav class="tabs" aria-label="Sezioni">
+<button data-tab="routine" class="active">Routine</button><button data-tab="events">Eventi</button><button data-tab="study">CSCS</button><button data-tab="stats">Statistiche</button>
+</nav>
+<section id="routine" class="view">
+ <div class="panel">
+  <div class="field"><label for="selectedDate">Seleziona la data</label><input id="selectedDate" type="date"></div>
+  <div class="headrow"><h2 id="daytitle"></h2><span class="muted" id="daycount"></span></div>
+  <div class="track"><div class="fill" id="dayfill"></div></div>
+  <div id="tasklist"></div>
+  <div class="actions"><button class="btn" id="clearDay">Azzera questa giornata</button><button class="btn" id="todayBtn">Oggi</button></div>
+ </div>
+ <div class="panel"><h3>Eventi di questa giornata</h3><div id="dayEvents"></div><button class="btn primary" id="quickAddEvent">+ Aggiungi evento</button></div>
 </section>
-<p class="tip">Le spunte vengono salvate su questo dispositivo.</p>
+<section id="events" class="view hidden">
+ <div class="panel"><h2>Nuovo evento</h2>
+  <form id="eventForm">
+   <div class="field"><label for="eventTitle">Titolo</label><input id="eventTitle" required maxlength="90" placeholder="Es. Appuntamento, visita, impegno"></div>
+   <div class="formgrid"><div class="field"><label for="eventDate">Data</label><input id="eventDate" type="date" required></div><div class="field"><label for="eventTime">Orario</label><input id="eventTime" type="time"></div></div>
+   <div class="field"><label for="eventNotes">Note (facoltative)</label><textarea id="eventNotes" rows="2" placeholder="Dettagli..."></textarea></div>
+   <button class="btn primary" type="submit">Salva evento</button>
+  </form>
+ </div>
+ <div class="panel"><h3>Eventi in programma</h3><div id="allEvents"></div></div>
+</section>
+<section id="study" class="view hidden">
+ <div class="panel"><div class="headrow"><h2>Progressione CSCS</h2><span id="chapterCount" class="muted"></span></div>
+ <p class="muted">Aggiorna lo stato di ogni capitolo. Il progresso viene salvato automaticamente su questo dispositivo.</p>
+ <div class="track"><div class="fill" id="chapterFill"></div></div><div id="chapters"></div></div>
+</section>
+<section id="stats" class="view hidden">
+ <div class="panel"><h2>Statistiche mensili</h2><div class="field"><label for="monthPick">Mese da analizzare</label><input type="month" id="monthPick"></div>
+ <div class="formgrid"><div class="metric"><strong id="totalDone">0</strong><span>Attività completate</span></div><div class="metric"><strong id="totalPlanned">0</strong><span>Attività previste</span></div></div>
+ <div style="margin-top:15px" id="statsList"></div>
+ <p class="muted">Percentuale = completamenti registrati ÷ occorrenze previste nel mese. Gli eventi personali non entrano in questa percentuale.</p></div>
+</section>
+<p class="hint">I dati sono salvati localmente su questo iPhone/browser. Per sicurezza, usa lo stesso dispositivo e browser.</p>
 </main>
 <script>
-const days=[
-{name:"Lunedì",short:"Lun",tasks:[["07:30–08:00","Sveglia e routine mattutina"],["09:00–11:00","Studio CSCS"],["Allenamento","Upper body – palestra, 90 min"],["Resto della giornata","Recupero e tempo libero"]]},
-{name:"Martedì",short:"Mar",tasks:[["07:30–08:00","Sveglia e routine mattutina"],["09:00–10:00","Studio CSCS"],["Allenamento","Corsa a soglia – 35–45 min"],["17:30–22:00","Lavoro"]]},
-{name:"Mercoledì",short:"Mer",tasks:[["07:30–08:00","Sveglia e routine mattutina"],["09:00–10:15","Studio CSCS"],["Allenamento","Lower body – palestra, 90 min"],["13:00–15:30","Lavoro"]]},
-{name:"Giovedì",short:"Gio",tasks:[["07:30–08:00","Sveglia e routine mattutina"],["09:00–09:45","Studio CSCS"],["Allenamento","RowErg + SkiErg Zone 2 – 60 min"],["12:30–16:30","Lavoro"],["18:00–20:00","Lavoro"]]},
-{name:"Venerdì",short:"Ven",tasks:[["07:30–08:00","Sveglia e routine mattutina"],["09:00–10:30","Studio CSCS"],["Allenamento","Full body – palestra, 2 ore"],["19:00–22:00","Lavoro"]]},
-{name:"Sabato",short:"Sab",tasks:[["07:30–08:00","Sveglia e routine mattutina"],["09:30–11:00","Studio CSCS"],["Giornata","Recupero, senza allenamento strutturato"]]},
-{name:"Domenica",short:"Dom",tasks:[["07:30–08:00","Sveglia e routine mattutina"],["09:30–10:30","Studio CSCS"],["Allenamento","Corsa lunga – 60–90 min"],["Resto della giornata","Recupero"]]}
+const schedule=[
+[["07:30–08:00","Sveglia e routine mattutina"],["09:00–11:00","Studio CSCS"],["Allenamento","Upper body – palestra, 90 min"]],
+[["07:30–08:00","Sveglia e routine mattutina"],["09:00–10:00","Studio CSCS"],["Allenamento","Corsa a soglia – 35–45 min"],["17:30–22:00","Lavoro"]],
+[["07:30–08:00","Sveglia e routine mattutina"],["09:00–10:15","Studio CSCS"],["Allenamento","Lower body – palestra, 90 min"],["13:00–15:30","Lavoro"]],
+[["07:30–08:00","Sveglia e routine mattutina"],["09:00–09:45","Studio CSCS"],["Allenamento","RowErg + SkiErg Zone 2 – 60 min"],["12:30–16:30","Lavoro"],["18:00–20:00","Lavoro"]],
+[["07:30–08:00","Sveglia e routine mattutina"],["09:00–10:30","Studio CSCS"],["Allenamento","Full body – palestra, 2 ore"],["19:00–22:00","Lavoro"]],
+[["07:30–08:00","Sveglia e routine mattutina"],["09:30–11:00","Studio CSCS"],["Giornata","Recupero, senza allenamento strutturato"]],
+[["07:30–08:00","Sveglia e routine mattutina"],["09:30–10:30","Studio CSCS"],["Allenamento","Corsa lunga – 60–90 min"]]
 ];
-let selected=(new Date().getDay()+6)%7;
-const storageKey="planner-cscs-checks-v1";
-let checks={};try{checks=JSON.parse(localStorage.getItem(storageKey)||"{}")}catch(e){}
-const nav=document.getElementById("daynav"),tasksEl=document.getElementById("tasks");
-function save(){try{localStorage.setItem(storageKey,JSON.stringify(checks))}catch(e){}}
-function render(){
- nav.innerHTML="";
- days.forEach((d,i)=>{const b=document.createElement("button");b.textContent=d.short;b.className=i===selected?"active":"";b.setAttribute("aria-label",d.name);b.onclick=()=>{selected=i;render()};nav.appendChild(b)});
- const day=days[selected];document.getElementById("daytitle").textContent=day.name;tasksEl.innerHTML="";
- let complete=0;
- day.tasks.forEach((t,i)=>{const id=selected+"-"+i;const done=!!checks[id];if(done)complete++;
- const row=document.createElement("label");row.className="task"+(done?" done":"");
- const cb=document.createElement("input");cb.type="checkbox";cb.checked=done;cb.onchange=()=>{checks[id]=cb.checked;save();render()};
- const content=document.createElement("div");content.className="tasktext";
- const title=document.createElement("div");title.className="tasktitle";title.textContent=t[1];
- const time=document.createElement("div");time.className="time";time.textContent=t[0];
- content.append(title,time);row.append(cb,content);tasksEl.appendChild(row);
- });
- document.getElementById("count").textContent=complete+" / "+day.tasks.length+" completate";
- document.getElementById("fill").style.width=(complete/day.tasks.length*100)+"%";
+const names=["Domenica","Lunedì","Martedì","Mercoledì","Giovedì","Venerdì","Sabato"];
+const chapters=Array.from({length:20},(_,i)=>({id:i+7,name:"Capitolo "+(i+7)}));
+const STORE="planner-cscs-v3";
+let data={checks:{},events:[],chapters:{}};
+try{data={...data,...JSON.parse(localStorage.getItem(STORE)||"{}")}}catch(e){}
+// Importa le eventuali spunte della vecchia versione nella settimana corrente.
+try{if(!localStorage.getItem(STORE)){const old=JSON.parse(localStorage.getItem("planner-cscs-checks-v1")||"{}");const now=new Date();const monday=new Date(now);monday.setHours(12,0,0,0);monday.setDate(now.getDate()-((now.getDay()+6)%7));Object.entries(old).forEach(([k,v])=>{const [oldDay,idx]=k.split("-").map(Number);if(v&&oldDay>=0&&oldDay<=6){const date=new Date(monday);date.setDate(monday.getDate()+oldDay);const key=date.toISOString().slice(0,10)+"-"+idx;data.checks[key]=true}});}}catch(e){}
+const $=id=>document.getElementById(id);
+const iso=d=>{let x=new Date(d.getTime()-d.getTimezoneOffset()*60000);return x.toISOString().slice(0,10)};
+const today=iso(new Date());$("selectedDate").value=today;$("eventDate").value=today;$("monthPick").value=today.slice(0,7);
+function persist(){localStorage.setItem(STORE,JSON.stringify(data))}
+function dateObj(s){return new Date(s+"T12:00:00")}
+function dow(s){return dateObj(s).getDay()}
+function tasksFor(s){return schedule[dow(s)]}
+function renderRoutine(){
+ const s=$("selectedDate").value||today, tasks=tasksFor(s);$("daytitle").textContent=names[dow(s)]+" · "+dateObj(s).toLocaleDateString("it-IT",{day:"numeric",month:"long",year:"numeric"});
+ let done=0;$("tasklist").innerHTML="";
+ tasks.forEach((t,i)=>{let id=s+"-"+i,ok=!!data.checks[id];if(ok)done++;
+ let row=document.createElement("label");row.className="task"+(ok?" done":"");let cb=document.createElement("input");cb.type="checkbox";cb.checked=ok;cb.onchange=()=>{data.checks[id]=cb.checked;persist();renderRoutine();renderStats()};
+ let box=document.createElement("div");box.className="taskmain";let title=document.createElement("div");title.className="tasktitle";title.textContent=t[1];let time=document.createElement("div");time.className="time";time.textContent=t[0];box.append(title,time);row.append(cb,box);$("tasklist").append(row)});
+ $("daycount").textContent=done+"/"+tasks.length+" completate";$("dayfill").style.width=(done/tasks.length*100)+"%";renderDayEvents(s);
 }
-document.getElementById("reset").onclick=()=>{days[selected].tasks.forEach((_,i)=>delete checks[selected+"-"+i]);save();render()};
-document.getElementById("today").onclick=()=>{selected=(new Date().getDay()+6)%7;render()};
-render();
-if("serviceWorker" in navigator && location.protocol.startsWith("http"))window.addEventListener("load",()=>navigator.serviceWorker.register("./sw.js").catch(()=>{}));
-</script>
-</body></html>
+function eventCard(e,withDate){let row=document.createElement("div");row.className="event";let left=document.createElement("div"),title=document.createElement("div");title.className="eventtitle";title.textContent=e.title;let meta=document.createElement("div");meta.className="eventmeta";meta.textContent=(withDate?dateObj(e.date).toLocaleDateString("it-IT")+" · ":"")+(e.time||"Orario non indicato")+(e.notes?" · "+e.notes:"");left.append(title,meta);let actions=document.createElement("div");let del=document.createElement("button");del.className="btn danger";del.textContent="Elimina";del.onclick=()=>{data.events=data.events.filter(x=>x.id!==e.id);persist();renderEvents();renderDayEvents($("selectedDate").value)};actions.append(del);row.append(left,actions);return row}
+function renderDayEvents(s){let es=data.events.filter(e=>e.date===s).sort((a,b)=>(a.time||"").localeCompare(b.time||""));$("dayEvents").innerHTML="";if(!es.length){$("dayEvents").textContent="Nessun evento per questa data.";return}es.forEach(e=>$("dayEvents").append(eventCard(e,false)))}
+function renderEvents(){let list=$("allEvents");list.innerHTML="";let es=[...data.events].sort((a,b)=>(a.date+a.time).localeCompare(b.date+b.time));if(!es.length){list.textContent="Non hai ancora aggiunto eventi.";return}es.forEach(e=>list.append(eventCard(e,true)))}
+$("eventForm").onsubmit=e=>{e.preventDefault();data.events.push({id:String(Date.now()),title:$("eventTitle").value.trim(),date:$("eventDate").value,time:$("eventTime").value,notes:$("eventNotes").value.trim()});persist();$("eventForm").reset();$("eventDate").value=$("selectedDate").value||today;renderEvents();renderDayEvents($("selectedDate").value)};
+function renderChapters(){let done=0,started=0,el=$("chapters");el.innerHTML="";chapters.forEach(c=>{let status=data.chapters[c.id]||"Da fare";if(status==="Completato")done++;if(status==="In corso")started++;let row=document.createElement("div");row.className="chapter";let top=document.createElement("div");top.className="chaptertop";let label=document.createElement("strong");label.textContent=c.name;let sel=document.createElement("select");["Da fare","In corso","Completato"].forEach(v=>{let o=document.createElement("option");o.value=v;o.textContent=v;sel.append(o)});sel.value=status;sel.onchange=()=>{data.chapters[c.id]=sel.value;persist();renderChapters()};top.append(label,sel);row.append(top);el.append(row)});$("chapterCount").textContent=done+" / 20 completati";$("chapterFill").style.width=(done/20*100)+"%"}
+function renderStats(){let month=$("monthPick").value||today.slice(0,7),[y,m]=month.split("-").map(Number),days=new Date(y,m,0).getDate(),totDone=0,totPlan=0;let list=$("statsList");list.innerHTML="";
+ let labels=[];schedule.forEach((tasks,day)=>tasks.forEach((t,i)=>{let planned=0,complete=0;for(let d=1;d<=days;d++){let dt=new Date(y,m-1,d);if(dt.getDay()===day){planned++;if(data.checks[iso(dt)+"-"+i])complete++}}labels.push({name:t[1],planned,complete})}));
+ labels.forEach(x=>{totDone+=x.complete;totPlan+=x.planned;let pct=x.planned?Math.round(x.complete/x.planned*100):0;let row=document.createElement("div");row.className="statrow";let head=document.createElement("div");head.className="stathead";let name=document.createElement("strong");name.textContent=x.name;let val=document.createElement("span");val.textContent=x.complete+"/"+x.planned+" · "+pct+"%";head.append(name,val);let bar=document.createElement("div");bar.className="statbar";let fill=document.createElement("div");fill.style.width=pct+"%";bar.append(fill);row.append(head,bar);list.append(row)});
+ $("totalDone").textContent=totDone;$("totalPlanned").textContent=totPlan}
+document.querySelectorAll(".tabs button").forEach(b=>b.onclick=()=>{document.querySelectorAll(".tabs button").forEach(x=>x.classList.toggle("active",x===b));document.querySelectorAll(".view").forEach(v=>v.classList.toggle("hidden",v.id!==b.dataset.tab));if(b.dataset.tab==="stats")renderStats()});
+$("selectedDate").onchange=renderRoutine;$("clearDay").onclick=()=>{let s=$("selectedDate").value;tasksFor(s).forEach((_,i)=>delete data.checks[s+"-"+i]);persist();renderRoutine();renderStats()};$("todayBtn").onclick=()=>{$("selectedDate").value=today;renderRoutine()};
+$("quickAddEvent").onclick=()=>{document.querySelector('[data-tab="events"]').click();$("eventDate").value=$("selectedDate").value;$("eventTitle").focus()};$("monthPick").onchange=renderStats;
+renderRoutine();renderEvents();renderChapters();renderStats();
+if("serviceWorker"in navigator&&location.protocol.startsWith("http"))addEventListener("load",()=>navigator.serviceWorker.register("./sw.js").catch(()=>{}));
+</script></body></html>
