@@ -27,6 +27,8 @@ button{cursor:pointer}.btn.primary{background:var(--blue);border-color:var(--blu
 input,textarea,select{font:inherit;border:1px solid #d0d5dd;border-radius:10px;padding:11px;width:100%;max-width:100%;min-width:0;display:block;box-sizing:border-box;background:white;color:var(--ink)}
 input[type="date"],input[type="month"],input[type="time"]{-webkit-appearance:none;appearance:none;min-height:44px;text-align:center;padding:9px 8px;width:100%;max-width:270px;margin:0 auto;}
 .field.date-field{width:100%;max-width:300px;margin:10px auto 14px;text-align:center}.field.date-field label{text-align:center}.formgrid{align-items:start}.formgrid .field{min-width:0;text-align:center}.formgrid .field label{text-align:center}.formgrid input[type="date"],.formgrid input[type="time"]{max-width:100%;width:100%;font-size:14px;padding:9px 3px}.training-card{border-top:1px solid var(--line);padding:12px 0}.training-card:first-child{border-top:0}.training-head{display:flex;justify-content:space-between;align-items:flex-start;gap:8px}.training-actions{display:flex;gap:6px;flex-wrap:wrap;margin-top:9px}.training-actions button{font-size:12px;padding:8px 10px}.training-actions button.selected{background:var(--blue);color:#fff;border-color:var(--blue)}.duration-input{max-width:105px!important;width:105px!important;display:inline-block!important;padding:7px!important;font-size:13px!important}.chart{display:flex;align-items:flex-end;gap:7px;height:170px;padding:12px 3px 24px;border-bottom:1px solid var(--line);overflow-x:auto}.chart-col{min-width:22px;flex:1;height:100%;display:flex;flex-direction:column;justify-content:flex-end;align-items:center;gap:5px}.chart-bar{width:100%;max-width:26px;min-height:2px;background:var(--blue);border-radius:5px 5px 0 0}.chart-label{font-size:10px;color:var(--muted)}.chart-value{font-size:9px;color:var(--muted);white-space:nowrap}.training-summary{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:7px;margin:12px 0}.training-summary .metric{padding:9px}.training-summary .metric strong{font-size:18px}.training-summary .metric span{font-size:11px}
+.workout-overlay{position:fixed;inset:0;z-index:1000;background:#10182899;display:flex;align-items:flex-end;justify-content:center;padding:12px}.workout-overlay.hidden{display:none}.workout-sheet{background:var(--card);width:min(720px,100%);max-height:92dvh;overflow:auto;border-radius:20px;padding:18px 15px calc(22px + env(safe-area-inset-bottom));box-shadow:0 12px 50px #0003}.workout-exercise{padding:12px 0;border-top:1px solid var(--line)}.workout-exercise:first-child{border-top:0}.workout-exercise-head{display:flex;gap:9px;align-items:flex-start}.workout-code{font-size:11px;font-weight:750;color:var(--blue);background:#eef2ff;border-radius:7px;padding:4px 6px;min-width:30px;text-align:center}.workout-exercise-name{font-weight:700;flex:1}.workout-prescription{font-size:13px;color:var(--muted);margin:6px 0 0 39px;line-height:1.55}.workout-section-note{padding:12px;background:#f4f6fb;border-radius:10px;margin:10px 0;font-size:13px;line-height:1.5}.routine-workout-link{border:0;background:transparent;color:var(--blue);font:inherit;font-weight:700;text-align:left;padding:0;cursor:pointer}.training-card .btn{margin-right:4px}
+.training-types{display:grid;grid-template-columns:1fr;gap:8px}.training-type{display:flex;align-items:center;justify-content:space-between;gap:10px;width:100%;text-align:left;background:#f8faff;border:1px solid var(--line);border-radius:12px;padding:12px;color:var(--ink)}.training-type strong{display:block;font-size:14px}.training-type small{display:block;color:var(--muted);font-size:12px;margin-top:3px}.training-type .type-arrow{font-size:20px;color:var(--muted)}.training-card{padding:13px 0}.training-card .training-actions{margin-top:10px}
 .date-picker-row{display:grid;grid-template-columns:42px minmax(0,1fr) 42px;align-items:end;gap:8px;max-width:390px;margin:10px auto 14px}.date-picker-row .date-field{margin:0;max-width:none;min-width:0}.date-step{height:44px;font-size:23px!important;line-height:1;padding:5px!important}.chart-legend{display:flex;justify-content:center;gap:18px;font-size:12px;color:var(--muted);margin:10px 0 2px}.legend-dot{display:inline-block;width:9px;height:9px;border-radius:50%;margin-right:5px}.strength-dot{background:#2346a0}.cardio-dot{background:#16834a}.grouped-chart{gap:5px}.grouped-chart .chart-col{min-width:24px;gap:4px}.bar-pair{height:100%;width:100%;display:flex;align-items:flex-end;justify-content:center;gap:3px}.bar-pair .chart-bar{width:9px;max-width:9px;min-height:0}.bar-pair .strength-bar{background:#2346a0}.bar-pair .cardio-bar{background:#16834a}.grouped-chart .chart-label{font-size:9px}.grouped-chart .chart-value{font-size:8px}
 .field{display:grid;gap:5px;margin:9px 0}.field label{font-size:13px;font-weight:650}.formgrid{display:grid;grid-template-columns:1fr 1fr;gap:8px}
 .event{padding:11px 0;border-top:1px solid var(--line);display:flex;gap:10px;justify-content:space-between}
@@ -82,8 +84,15 @@ input[type="date"],input[type="month"],input[type="time"]{-webkit-appearance:non
   <div class="training-summary"><div class="metric"><strong id="trainDone">0</strong><span>Completed</span></div><div class="metric"><strong id="trainSkipped">0</strong><span>Skipped</span></div><div class="metric"><strong id="trainPlanned">0</strong><span>Planned</span></div></div>
   <p class="muted">Set each session to Completed, Skipped or Planned. Record the actual duration for completed sessions.</p>
  </div>
- <div class="panel"><h3>Strength training</h3><div class="formgrid"><div class="metric"><strong id="strengthDone">0</strong><span>Completed sessions</span></div><div class="metric"><strong id="strengthSkipped">0</strong><span>Skipped sessions</span></div></div><div id="strengthSessions"></div></div>
- <div class="panel"><h3>Cardio</h3><div class="formgrid"><div class="metric"><strong id="cardioDone">0</strong><span>Completed sessions</span></div><div class="metric"><strong id="cardioSkipped">0</strong><span>Skipped sessions</span></div></div><div id="cardioSessions"></div></div>
+ <div id="trainingBrowse">
+  <div class="panel"><h3>Strength Training</h3><p class="muted">Choose a training type to view its scheduled sessions and history for the selected month.</p><div id="strengthTypes" class="training-types"></div></div>
+  <div class="panel"><h3>Cardio Training</h3><p class="muted">Choose a cardio type to view its scheduled sessions and history for the selected month.</p><div id="cardioTypes" class="training-types"></div></div>
+ </div>
+ <div id="trainingDetail" class="panel hidden">
+  <div class="headrow"><button class="btn" id="trainingBack">← All training</button><span class="muted" id="detailCategory"></span></div>
+  <h3 id="detailTitle"></h3><div class="training-summary"><div class="metric"><strong id="detailDone">0</strong><span>Completed</span></div><div class="metric"><strong id="detailSkipped">0</strong><span>Skipped</span></div><div class="metric"><strong id="detailPlanned">0</strong><span>Planned</span></div></div>
+  <p class="muted" id="detailMonthNote"></p><div id="detailSessions"></div>
+ </div>
  <div class="panel"><h3>Training progress</h3>
   <p class="muted">Compare Strength Training and Cardio month by month.</p>
   <div class="field compact"><label for="trainingChartMode">Show progress by</label><select id="trainingChartMode"><option value="duration">Training duration (minutes)</option><option value="sessions">Completed sessions</option></select></div>
@@ -99,7 +108,15 @@ input[type="date"],input[type="month"],input[type="time"]{-webkit-appearance:non
  <p class="muted">Completion rate = completed items ÷ scheduled occurrences in the month. Personal events are not included.</p></div>
 </section>
 <p class="hint">Events, checkmarks and training logs are saved automatically on this iPhone/browser. Use the same device and browser.</p>
-</main>
+<div id="workoutModal" class="workout-overlay hidden" role="dialog" aria-modal="true" aria-labelledby="workoutTitle">
+ <div class="workout-sheet">
+  <div class="headrow"><span class="muted" id="workoutCategory">Workout plan</span><button class="btn" id="closeWorkout">Close ✕</button></div>
+  <h2 id="workoutTitle">Workout</h2><p class="muted" id="workoutDate"></p>
+  <div id="workoutWeekWrap" class="field"><label for="workoutWeek">Training cycle week</label><select id="workoutWeek"><option value="0">Week 1</option><option value="1">Week 2</option><option value="2">Week 3</option><option value="3">Week 4</option><option value="4">Week 5</option></select></div>
+  <div id="workoutContent"></div>
+  <p class="muted">Workout details transcribed from your uploaded Excel program. Load values are shown only where specified in the sheet.</p>
+ </div>
+</div></main>
 <script>
 const schedule=[
 [["07:30–08:00","Wake up & morning routine"],["09:30–10:30","CSCS study"],["Workout","Long run · 60–90 min"]],
@@ -113,7 +130,7 @@ const schedule=[
 const names=["Sunday","Monday","Tuesday","Wednesday","Thursday","Friday","Saturday"];
 const chapters=Array.from({length:20},(_,i)=>({id:i+7,name:"Chapter "+(i+7)}));
 const STORE="planner-cscs-v3";
-let data={checks:{},events:[],chapters:{},training:{}};
+let data={checks:{},events:[],chapters:{},training:{},exerciseChecks:{},workoutWeek:0};
 try{data={...data,...JSON.parse(localStorage.getItem(STORE)||"{}")}}catch(e){}
 const $=id=>document.getElementById(id);
 const iso=d=>{let x=new Date(d.getTime()-d.getTimezoneOffset()*60000);return x.toISOString().slice(0,10)};
@@ -143,7 +160,10 @@ function renderRoutine(){
    const id=s+"-"+item.index,ok=!!data.checks[id];if(ok)done++;row.className+=" "+(ok?"done":"");
    let cb=document.createElement("input");cb.type="checkbox";cb.checked=ok;cb.setAttribute("aria-label","Complete "+item.title);
    cb.onchange=()=>{data.checks[id]=cb.checked;const meta=trainingMeta(item.title);if(meta){data.training[id]=data.training[id]||{};data.training[id].status=cb.checked?"done":"planned";}persist();renderRoutine();renderStats();renderTraining()};
-   let box=document.createElement("div");box.className="taskmain";let title=document.createElement("div");title.className="tasktitle";title.textContent=item.title;
+   let box=document.createElement("div");box.className="taskmain";let title;
+   const workoutMeta=trainingMeta(item.title);
+   if(workoutMeta){title=document.createElement("button");title.className="routine-workout-link";title.textContent=item.title;title.onclick=()=>showWorkout(workoutMeta.type,s);}
+   else{title=document.createElement("div");title.className="tasktitle";title.textContent=item.title;}
    let time=document.createElement("div");time.className="time";time.textContent=item.time;
    box.append(title,time);row.append(cb,box);
   }else{
@@ -169,8 +189,13 @@ $("eventForm").onsubmit=e=>{e.preventDefault();data.events.push({id:String(Date.
 function renderChapters(){let done=0,started=0,el=$("chapters");el.innerHTML="";chapters.forEach(c=>{let status=data.chapters[c.id]||"Not started";if(status==="Completed")done++;if(status==="In progress")started++;let row=document.createElement("div");row.className="chapter";let top=document.createElement("div");top.className="chaptertop";let label=document.createElement("strong");label.textContent=c.name;let sel=document.createElement("select");["Not started","In progress","Completed"].forEach(v=>{let o=document.createElement("option");o.value=v;o.textContent=v;sel.append(o)});sel.value=status;sel.onchange=()=>{data.chapters[c.id]=sel.value;persist();renderChapters()};top.append(label,sel);row.append(top);el.append(row)});$("chapterCount").textContent=done+" / 20 completed";$("chapterFill").style.width=(done/20*100)+"%"}
 
 function trainingMeta(title){
- if(/strength|upper body|lower body|full-body/i.test(title)) return {category:"strength",planned: /120\s*min/i.test(title)?120:90};
- if(/run|rowing|ski|cardio|erg/i.test(title)) return {category:"cardio",planned:/threshold/i.test(title)?40:/long run/i.test(title)?75:60};
+ const t=title.toLowerCase();
+ if(/upper body/.test(t)) return {category:"strength",type:"Upper Body Strength",planned:90};
+ if(/lower body/.test(t)) return {category:"strength",type:"Lower Body Strength",planned:90};
+ if(/full.body/.test(t)) return {category:"strength",type:"Full Body Strength",planned:120};
+ if(/threshold/.test(t)) return {category:"cardio",type:"Threshold Run",planned:40};
+ if(/long run/.test(t)) return {category:"cardio",type:"Long Run",planned:75};
+ if(/rowerg|skierg/.test(t)) return {category:"cardio",type:"RowErg + SkiErg Zone 2",planned:60};
  return null;
 }
 function sessionRecords(month){
@@ -178,20 +203,110 @@ function sessionRecords(month){
  for(let d=1;d<=days;d++){const dt=new Date(y,m-1,d),date=iso(dt),tasks=schedule[dt.getDay()];tasks.forEach((t,i)=>{const meta=trainingMeta(t[1]);if(!meta)return;const id=date+"-"+i,old=data.training[id]||{};let status=old.status||(data.checks[id]?"done":"planned");out.push({id,date,title:t[1],category:meta.category,planned:meta.planned,status,duration:Number(old.duration)||meta.planned});});}
  return out;
 }
+const workoutPlans={"Upper Body Strength":{"title":"Day 1 · Upper Body","exercises":[{"code":"A1","name":"Lateral slam ball","weeks":[[{"intensity":"10% BW","sets":"3x6","weight":""}],[{"intensity":"","sets":"3x6","weight":""}],[{"intensity":"","sets":"3x6","weight":""}],[{"intensity":"","sets":"3x6","weight":""}],[{"intensity":"","sets":"3x6","weight":""}]]},{"code":"B1","name":"Lateral trow","weeks":[[{"intensity":"10% BW","sets":"3x5 ea","weight":""}],[{"intensity":"","sets":"3x5 ea","weight":""}],[{"intensity":"","sets":"3x5 ea","weight":""}],[{"intensity":"","sets":"3x5 ea","weight":""}],[{"intensity":"","sets":"3x5 ea","weight":""}]]},{"code":"C1","name":"Bench press","weeks":[[{"intensity":"0.7","sets":"5","weight":""},{"intensity":"0.75","sets":"4","weight":""},{"intensity":"0.8","sets":"3x3","weight":""}],[{"intensity":"0.72","sets":"5","weight":""},{"intensity":"0.77","sets":"4","weight":""},{"intensity":"0.82","sets":"3x3","weight":""}],[{"intensity":"0.75","sets":"5","weight":""},{"intensity":"0.8","sets":"4","weight":""},{"intensity":"0.85","sets":"3x3","weight":""}],[{"intensity":"0.77","sets":"5","weight":""},{"intensity":"0.82","sets":"4","weight":""},{"intensity":"0.87","sets":"3x3","weight":""}],[{"intensity":"0.8","sets":"5","weight":""},{"intensity":"0.85","sets":"4","weight":""},{"intensity":"0.9","sets":"3x3","weight":""}]]},{"code":"D1","name":"Push press","weeks":[[{"intensity":"0.7","sets":"5","weight":""},{"intensity":"0.75","sets":"4","weight":""},{"intensity":"0.8","sets":"3x3","weight":""}],[{"intensity":"0.72","sets":"5","weight":""},{"intensity":"0.77","sets":"4","weight":""},{"intensity":"0.82","sets":"3x3","weight":""}],[{"intensity":"0.75","sets":"5","weight":""},{"intensity":"0.8","sets":"4","weight":""},{"intensity":"0.85","sets":"3x3","weight":""}],[{"intensity":"0.77","sets":"5","weight":""},{"intensity":"0.82","sets":"4","weight":""},{"intensity":"0.87","sets":"3x3","weight":""}],[{"intensity":"0.8","sets":"5","weight":""},{"intensity":"0.85","sets":"4","weight":""},{"intensity":"0.9","sets":"3x3","weight":""}]]},{"code":"E1","name":"Weighted pull-up","weeks":[[{"intensity":"","sets":"3x8","weight":""}],[{"intensity":"","sets":"3x8","weight":""}],[{"intensity":"","sets":"3x8","weight":""}],[{"intensity":"","sets":"3x8","weight":""}],[{"intensity":"","sets":"3x8","weight":""}]]},{"code":"E2","name":"Dumbell curl","weeks":[[{"intensity":"","sets":"3x10 ea","weight":""}],[{"intensity":"","sets":"3x10 ea","weight":""}],[{"intensity":"","sets":"3x10 ea","weight":""}],[{"intensity":"","sets":"3x10 ea","weight":""}],[{"intensity":"","sets":"3x10 ea","weight":""}]]},{"code":"F1","name":"Push down","weeks":[[{"intensity":"","sets":"3x12","weight":""}],[{"intensity":"","sets":"3x12","weight":""}],[{"intensity":"","sets":"3x12","weight":""}],[{"intensity":"","sets":"3x12","weight":""}],[{"intensity":"","sets":"3x12","weight":""}]]},{"code":"G1","name":"Landmine trunk rotation","weeks":[[{"intensity":"3x 25\"+25\"+25\"","sets":"","weight":""}],[{"intensity":"3x 25\"+25\"+25\"","sets":"","weight":""}],[{"intensity":"3x 25\"+25\"+25\"","sets":"","weight":""}],[{"intensity":"3x 25\"+25\"+25\"","sets":"","weight":""}],[{"intensity":"3x 25\"+25\"+25\"","sets":"","weight":""}]]},{"code":"G2","name":"Crunch","weeks":[[],[],[],[],[]]},{"code":"G3","name":"Side plank","weeks":[[],[],[],[],[]]}]},"Lower Body Strength":{"title":"Day 3 · Lower Body","exercises":[{"code":"A1","name":"Weighted CMJ","weeks":[[{"intensity":"0","sets":"3","weight":""},{"intensity":"0.05","sets":"3","weight":""},{"intensity":"0.1","sets":"3x4","weight":""}],[{"intensity":"","sets":"3","weight":""},{"intensity":"","sets":"3","weight":""},{"intensity":"","sets":"3x4","weight":""}],[{"intensity":"","sets":"3","weight":""},{"intensity":"","sets":"3","weight":""},{"intensity":"","sets":"3x4","weight":""}],[{"intensity":"","sets":"3","weight":""},{"intensity":"","sets":"3","weight":""},{"intensity":"","sets":"3x4","weight":""}],[{"intensity":"","sets":"3","weight":""},{"intensity":"","sets":"3","weight":""},{"intensity":"","sets":"3x4","weight":""}]]},{"code":"B1","name":"Single hop jump","weeks":[[{"intensity":"","sets":"3x6 ea","weight":""}],[{"intensity":"","sets":"3x6 ea","weight":""}],[{"intensity":"","sets":"3x6 ea","weight":""}],[{"intensity":"","sets":"3x6 ea","weight":""}],[{"intensity":"","sets":"3x6 ea","weight":""}]]},{"code":"C1","name":"Power clean","weeks":[[{"intensity":"0.6","sets":"3","weight":""},{"intensity":"0.7","sets":"3","weight":""},{"intensity":"0.8","sets":"3x3","weight":""}],[{"intensity":"0.62","sets":"3","weight":""},{"intensity":"0.72","sets":"3","weight":""},{"intensity":"0.82","sets":"3x3","weight":""}],[{"intensity":"0.65","sets":"3","weight":""},{"intensity":"0.75","sets":"3","weight":""},{"intensity":"0.85","sets":"3x3","weight":""}],[{"intensity":"0.67","sets":"3","weight":""},{"intensity":"0.77","sets":"3","weight":""},{"intensity":"0.87","sets":"3x3","weight":""}],[{"intensity":"0.7","sets":"3","weight":""},{"intensity":"0.8","sets":"3","weight":""},{"intensity":"0.9","sets":"3x3","weight":""}]]},{"code":"D1","name":"VBT back squat 0,5 m/s","weeks":[[{"intensity":"10% vl","sets":"3x_","weight":""}],[{"intensity":"10% vl","sets":"3x_","weight":""}],[{"intensity":"10% vl","sets":"3x_","weight":""}],[{"intensity":"10% vl","sets":"3x_","weight":""}],[{"intensity":"10% vl","sets":"3x_","weight":""}]]},{"code":"E1","name":"RDL","weeks":[[{"intensity":"","sets":"3x12","weight":""}],[{"intensity":"","sets":"3x12","weight":""}],[{"intensity":"","sets":"3x12","weight":""}],[{"intensity":"","sets":"3x12","weight":""}],[{"intensity":"","sets":"3x12","weight":""}]]},{"code":"F1","name":"Bulgarian split squat","weeks":[[{"intensity":"","sets":"3x10 ea","weight":""}],[{"intensity":"","sets":"3x10 ea","weight":""}],[{"intensity":"","sets":"3x10 ea","weight":""}],[{"intensity":"","sets":"3x10 ea","weight":""}],[{"intensity":"","sets":"3x10 ea","weight":""}]]},{"code":"G1","name":"Landmine trunk rotation","weeks":[[{"intensity":"3x 25\"+25\"+25\"","sets":"","weight":""}],[{"intensity":"3x 25\"+25\"+25\"","sets":"","weight":""}],[{"intensity":"3x 25\"+25\"+25\"","sets":"","weight":""}],[{"intensity":"3x 25\"+25\"+25\"","sets":"","weight":""}],[{"intensity":"3x 25\"+25\"+25\"","sets":"","weight":""}]]},{"code":"G2","name":"Crunch","weeks":[[],[],[],[],[]]},{"code":"G3","name":"Side plank","weeks":[[],[],[],[],[]]}]},"Full Body Strength":{"title":"Day 5 · Full Body","exercises":[{"code":"A1","name":"Broad jump","weeks":[[{"intensity":"","sets":"3x4","weight":""}],[{"intensity":"","sets":"3x4","weight":""}],[{"intensity":"","sets":"3x4","weight":""}],[{"intensity":"","sets":"3x4","weight":""}],[{"intensity":"","sets":"3x4","weight":""}]]},{"code":"A2","name":"Landmine press","weeks":[[{"intensity":"","sets":"3x6","weight":""}],[{"intensity":"","sets":"3x6","weight":""}],[{"intensity":"","sets":"3x6","weight":""}],[{"intensity":"","sets":"3x6","weight":""}],[{"intensity":"","sets":"3x6","weight":""}]]},{"code":"B1","name":"Row","weeks":[[{"intensity":"0.7","sets":"5","weight":""},{"intensity":"0.8","sets":"3x4","weight":""}],[{"intensity":"0.72","sets":"5","weight":""},{"intensity":"0.82","sets":"3x4","weight":""}],[{"intensity":"0.75","sets":"5","weight":""},{"intensity":"0.85","sets":"3x4","weight":""}],[{"intensity":"0.77","sets":"5","weight":""},{"intensity":"0.87","sets":"3x4","weight":""}],[{"intensity":"0.8","sets":"5","weight":""},{"intensity":"0.9","sets":"3x4","weight":""}]]},{"code":"C1","name":"Front squat","weeks":[[{"intensity":"0.6","sets":"5","weight":""},{"intensity":"0.7","sets":"4","weight":""},{"intensity":"0.8","sets":"3x3","weight":""}],[{"intensity":"0.62","sets":"5","weight":""},{"intensity":"0.72","sets":"4","weight":""},{"intensity":"0.82","sets":"3x3","weight":""}],[{"intensity":"0.65","sets":"5","weight":""},{"intensity":"0.75","sets":"4","weight":""},{"intensity":"0.85","sets":"3x3","weight":""}],[{"intensity":"0.67","sets":"5","weight":""},{"intensity":"0.77","sets":"4","weight":""},{"intensity":"0.87","sets":"3x3","weight":""}],[{"intensity":"0.7","sets":"5","weight":""},{"intensity":"0.8","sets":"4","weight":""},{"intensity":"0.9","sets":"3x3","weight":""}]]},{"code":"D1","name":"Incline chest press","weeks":[[{"intensity":"","sets":"3x10 ea","weight":""}],[{"intensity":"","sets":"3x10 ea","weight":""}],[{"intensity":"","sets":"3x10 ea","weight":""}],[{"intensity":"","sets":"3x10 ea","weight":""}],[{"intensity":"","sets":"3x10 ea","weight":""}]]},{"code":"D2","name":"Lateral raises","weeks":[[{"intensity":"","sets":"3x12","weight":""}],[{"intensity":"","sets":"3x12","weight":""}],[{"intensity":"","sets":"3x12","weight":""}],[{"intensity":"","sets":"3x12","weight":""}],[{"intensity":"","sets":"3x12","weight":""}]]},{"code":"E1","name":"Split stance RDL","weeks":[[{"intensity":"","sets":"3x8 ea","weight":""}],[{"intensity":"","sets":"3x8 ea","weight":""}],[{"intensity":"","sets":"3x8 ea","weight":""}],[{"intensity":"","sets":"3x8 ea","weight":""}],[{"intensity":"","sets":"3x8 ea","weight":""}]]},{"code":"F1","name":"Landmine trunk rotation","weeks":[[{"intensity":"3x 25\"+25\"+25\"","sets":"","weight":""}],[{"intensity":"3x 25\"+25\"+25\"","sets":"","weight":""}],[{"intensity":"3x 25\"+25\"+25\"","sets":"","weight":""}],[{"intensity":"3x 25\"+25\"+25\"","sets":"","weight":""}],[{"intensity":"3x 25\"+25\"+25\"","sets":"","weight":""}]]},{"code":"F2","name":"Crunch","weeks":[[],[],[],[],[]]},{"code":"F3","name":"Side plank","weeks":[[],[],[],[],[]]}]}};
+const cardioPlans={
+ "Threshold Run":{title:"Day 2 · Norwegian 4×4",details:"4 rounds of 4 minutes at 90–95% of maximum heart rate, alternating with 3 minutes at 60–75% of maximum heart rate."},
+ "RowErg + SkiErg Zone 2":{title:"Day 4 · Easy Zone 2",details:"30 minutes RowErg + 30 minutes SkiErg."},
+ "Long Run":{title:"Day 7 · Long Run",details:"90 minutes in Zone 2."}
+};
+function showWorkout(type,date){
+ const plan=workoutPlans[type],cardio=cardioPlans[type];
+ if(!plan&&!cardio)return;
+ $("workoutTitle").textContent=type;
+ $("workoutDate").textContent=date?dateObj(date).toLocaleDateString("en-GB",{weekday:"long",day:"numeric",month:"long",year:"numeric"}):"Training program";
+ $("workoutCategory").textContent=plan?"Strength Training":"Cardio Training";
+ $("workoutWeekWrap").classList.toggle("hidden",!plan);
+ const week=Number(data.workoutWeek||0);$("workoutWeek").value=String(week);
+ renderWorkoutContent(type,week);
+ $("workoutModal").classList.remove("hidden");
+}
+function renderWorkoutContent(type,week){
+ const host=$("workoutContent");host.innerHTML="";
+ const plan=workoutPlans[type],cardio=cardioPlans[type];
+ if(cardio){const note=document.createElement("div");note.className="workout-section-note";note.textContent=cardio.title+" — "+cardio.details;host.append(note);return;}
+ if(!plan)return;
+ const intro=document.createElement("div");intro.className="workout-section-note";intro.textContent=plan.title+" · Cycle week "+(week+1)+" of 5";host.append(intro);
+ plan.exercises.forEach((ex,index)=>{
+  const row=document.createElement("div");row.className="workout-exercise";
+  const head=document.createElement("div");head.className="workout-exercise-head";
+  const code=document.createElement("span");code.className="workout-code";code.textContent=ex.code||"";
+  const name=document.createElement("span");name.className="workout-exercise-name";name.textContent=ex.name;
+  head.append(code,name);row.append(head);
+  const prescriptions=ex.weeks[week]||[];
+  const p=document.createElement("div");p.className="workout-prescription";
+  if(prescriptions.length){
+   p.textContent=prescriptions.map(x=>[x.intensity?("Intensity: "+(String(x.intensity).match(/^0\.\d+$/)?Math.round(Number(x.intensity)*100)+"%":x.intensity)):"",x.sets?("Sets × reps: "+x.sets):"",x.weight?("WT: "+x.weight):""].filter(Boolean).join(" · ")).join(" / ");
+  }else{p.textContent="No sets/reps specified in the spreadsheet.";}
+  row.append(p);host.append(row);
+ });
+}
+$("workoutWeek").onchange=()=>{data.workoutWeek=Number($("workoutWeek").value);persist();renderWorkoutContent($("workoutTitle").textContent,data.workoutWeek);};
+$("closeWorkout").onclick=()=>$("workoutModal").classList.add("hidden");
+$("workoutModal").onclick=e=>{if(e.target.id==="workoutModal")$("workoutModal").classList.add("hidden")};
+let selectedTrainingType=null;
+function sessionCard(r){
+ const box=document.createElement("div");box.className="training-card";
+ const head=document.createElement("div");head.className="training-head";
+ const info=document.createElement("div"),name=document.createElement("strong");name.textContent=r.title;
+ const date=document.createElement("div");date.className="training-detail-date";date.textContent=dateObj(r.date).toLocaleDateString("en-GB",{weekday:"long",day:"numeric",month:"long",year:"numeric"});
+ info.append(name,date);
+ const status=document.createElement("span");status.className="muted";status.textContent=r.status==="done"?"Completed":r.status==="skipped"?"Skipped":"Planned";
+ head.append(info,status);box.append(head);
+ const view=document.createElement("button");view.className="btn";view.textContent="View workout";view.style.marginTop="8px";view.onclick=()=>showWorkout(r.type,r.date);box.append(view);
+ const actions=document.createElement("div");actions.className="training-actions";
+ [["done","Completed"],["skipped","Skipped"],["planned","Planned"]].forEach(([v,label])=>{
+  const btn=document.createElement("button");btn.className="btn"+(r.status===v?" selected":"");btn.textContent=label;
+  btn.onclick=()=>{data.training[r.id]=data.training[r.id]||{};data.training[r.id].status=v;if(v==="done")data.checks[r.id]=true;else if(v==="skipped")data.checks[r.id]=false;persist();renderTraining();renderRoutine();renderStats();};
+  actions.append(btn);
+ });box.append(actions);
+ if(r.status==="done"){
+  const wrap=document.createElement("div");wrap.className="field";wrap.style.marginTop="8px";
+  const lab=document.createElement("label");lab.textContent="Actual duration (minutes)";
+  const inp=document.createElement("input");inp.type="number";inp.min="1";inp.max="600";inp.step="1";inp.className="duration-input";inp.value=r.duration;
+  inp.onchange=()=>{data.training[r.id]=data.training[r.id]||{};data.training[r.id].duration=Math.max(1,Number(inp.value)||r.planned);persist();renderTraining();};
+  wrap.append(lab,inp);box.append(wrap);
+ }
+ return box;
+}
 function renderTraining(){
  const month=$("trainingMonth").value||today.slice(0,7);if(!$("trainingMonth").value)$("trainingMonth").value=month;
- const records=sessionRecords(month),counts={done:0,skipped:0,planned:0},cats={strength:{done:0,skipped:0},cardio:{done:0,skipped:0}};
- records.forEach(r=>{counts[r.status]++;if(cats[r.category]&&r.status!=="planned")cats[r.category][r.status]++;});
+ const records=sessionRecords(month),counts={done:0,skipped:0,planned:0};
+ records.forEach(r=>counts[r.status]++);
  $("trainDone").textContent=counts.done;$("trainSkipped").textContent=counts.skipped;$("trainPlanned").textContent=counts.planned;
- $("strengthDone").textContent=cats.strength.done;$("strengthSkipped").textContent=cats.strength.skipped;$("cardioDone").textContent=cats.cardio.done;$("cardioSkipped").textContent=cats.cardio.skipped;
- for(const category of ["strength","cardio"]){const host=$(category+"Sessions");host.innerHTML="";const rows=records.filter(r=>r.category===category);if(!rows.length){host.textContent="No sessions scheduled for this month.";continue;}
- rows.forEach(r=>{const box=document.createElement("div");box.className="training-card";const head=document.createElement("div");head.className="training-head";const info=document.createElement("div");const name=document.createElement("strong");name.textContent=r.title;const date=document.createElement("div");date.className="muted";date.textContent=new Date(r.date+"T12:00:00").toLocaleDateString("en-GB",{weekday:"short",day:"numeric",month:"short"});info.append(name,date);const status=document.createElement("span");status.className="muted";status.textContent=r.status==="done"?"Completed":r.status==="skipped"?"Skipped":"Planned";head.append(info,status);box.append(head);
- const actions=document.createElement("div");actions.className="training-actions";[["done","Completed"],["skipped","Skipped"],["planned","Planned"]].forEach(([v,label])=>{const b=document.createElement("button");b.className="btn"+(r.status===v?" selected":"");b.textContent=label;b.onclick=()=>{data.training[r.id]=data.training[r.id]||{};data.training[r.id].status=v;if(v==="done"){data.checks[r.id]=true;}else if(v==="skipped"){data.checks[r.id]=false;}persist();renderTraining();renderRoutine();renderStats();};actions.append(b);});box.append(actions);
- if(r.status==="done"){const wrap=document.createElement("div");wrap.className="field";wrap.style.marginTop="8px";const lab=document.createElement("label");lab.textContent="Actual duration (minutes)";const inp=document.createElement("input");inp.type="number";inp.min="1";inp.max="600";inp.step="1";inp.className="duration-input";inp.value=r.duration;inp.onchange=()=>{data.training[r.id]=data.training[r.id]||{};data.training[r.id].duration=Math.max(1,Number(inp.value)||r.planned);persist();renderTraining();};wrap.append(lab,inp);box.append(wrap);}
- host.append(box);});
+ const types=[
+  {id:"Upper Body Strength",category:"strength"},{id:"Lower Body Strength",category:"strength"},{id:"Full Body Strength",category:"strength"},
+  {id:"Threshold Run",category:"cardio"},{id:"Long Run",category:"cardio"},{id:"RowErg + SkiErg Zone 2",category:"cardio"}
+ ];
+ for(const [category,hostId] of [["strength","strengthTypes"],["cardio","cardioTypes"]]){
+  const host=$(hostId);host.innerHTML="";
+  types.filter(t=>t.category===category).forEach(t=>{
+   const rs=records.filter(r=>r.type===t.id),done=rs.filter(r=>r.status==="done").length,skipped=rs.filter(r=>r.status==="skipped").length,planned=rs.filter(r=>r.status==="planned").length;
+   const btn=document.createElement("button");btn.className="training-type";
+   const left=document.createElement("span"),title=document.createElement("strong");title.textContent=t.id;
+   const sub=document.createElement("small");sub.textContent=done+" completed · "+skipped+" skipped · "+planned+" planned";
+   left.append(title,sub);const arrow=document.createElement("span");arrow.className="type-arrow";arrow.textContent="›";btn.append(left,arrow);
+   btn.onclick=()=>openTrainingType(t.id,category);host.append(btn);
+  });
  }
+ if(selectedTrainingType)openTrainingType(selectedTrainingType,types.find(t=>t.id===selectedTrainingType)?.category||"");
+ $("trainingBrowse").classList.toggle("hidden",!!selectedTrainingType);
+ $("trainingDetail").classList.toggle("hidden",!selectedTrainingType);
  renderTrainingChart();
 }
+function openTrainingType(type,category){
+ selectedTrainingType=type;
+ $("trainingBrowse").classList.add("hidden");$("trainingDetail").classList.remove("hidden");
+ const month=$("trainingMonth").value||today.slice(0,7),records=sessionRecords(month).filter(r=>r.type===type);
+ $("detailCategory").textContent=category==="strength"?"Strength Training":"Cardio Training";
+ $("detailTitle").textContent=type;
+ const counts={done:0,skipped:0,planned:0};records.forEach(r=>counts[r.status]++);
+ $("detailDone").textContent=counts.done;$("detailSkipped").textContent=counts.skipped;$("detailPlanned").textContent=counts.planned;
+ $("detailMonthNote").textContent="Scheduled sessions in "+dateObj(month+"-01").toLocaleDateString("en-GB",{month:"long",year:"numeric"})+". Past sessions and upcoming sessions are shown together.";
+ const host=$("detailSessions");host.innerHTML="";
+ if(!records.length){host.textContent="No sessions of this type are scheduled for this month.";}
+ else records.forEach(r=>host.append(sessionCard(r)));
+}
+$("trainingBack").onclick=()=>{selectedTrainingType=null;$("trainingDetail").classList.add("hidden");$("trainingBrowse").classList.remove("hidden")};
 function renderTrainingChart(){
  const host=$("trainingChart");host.innerHTML="";
  const current=Number((($("trainingMonth").value||today.slice(0,7)).split("-")[0]));
