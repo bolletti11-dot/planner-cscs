@@ -26,6 +26,7 @@ button{cursor:pointer}.btn.primary{background:var(--blue);border-color:var(--blu
 input,textarea,select{font:inherit;border:1px solid #d0d5dd;border-radius:10px;padding:11px;width:100%;max-width:100%;min-width:0;display:block;box-sizing:border-box;background:white;color:var(--ink)}
 input[type="date"],input[type="month"],input[type="time"]{-webkit-appearance:none;appearance:none;min-height:44px;text-align:center;padding:9px 8px;width:100%;max-width:270px;margin:0 auto;}
 .field.date-field{width:100%;max-width:300px;margin:10px auto 14px;text-align:center}.field.date-field label{text-align:center}.formgrid{align-items:start}.formgrid .field{min-width:0;text-align:center}.formgrid .field label{text-align:center}.formgrid input[type="date"],.formgrid input[type="time"]{max-width:100%;width:100%;font-size:14px;padding:9px 3px}.training-card{border-top:1px solid var(--line);padding:12px 0}.training-card:first-child{border-top:0}.training-head{display:flex;justify-content:space-between;align-items:flex-start;gap:8px}.training-actions{display:flex;gap:6px;flex-wrap:wrap;margin-top:9px}.training-actions button{font-size:12px;padding:8px 10px}.training-actions button.selected{background:var(--blue);color:#fff;border-color:var(--blue)}.duration-input{max-width:105px!important;width:105px!important;display:inline-block!important;padding:7px!important;font-size:13px!important}.chart{display:flex;align-items:flex-end;gap:7px;height:170px;padding:12px 3px 24px;border-bottom:1px solid var(--line);overflow-x:auto}.chart-col{min-width:22px;flex:1;height:100%;display:flex;flex-direction:column;justify-content:flex-end;align-items:center;gap:5px}.chart-bar{width:100%;max-width:26px;min-height:2px;background:var(--blue);border-radius:5px 5px 0 0}.chart-label{font-size:10px;color:var(--muted)}.chart-value{font-size:9px;color:var(--muted);white-space:nowrap}.training-summary{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:7px;margin:12px 0}.training-summary .metric{padding:9px}.training-summary .metric strong{font-size:18px}.training-summary .metric span{font-size:11px}
+.date-picker-row{display:grid;grid-template-columns:42px minmax(0,1fr) 42px;align-items:end;gap:8px;max-width:390px;margin:10px auto 14px}.date-picker-row .date-field{margin:0;max-width:none;min-width:0}.date-step{height:44px;font-size:23px!important;line-height:1;padding:5px!important}.chart-legend{display:flex;justify-content:center;gap:18px;font-size:12px;color:var(--muted);margin:10px 0 2px}.legend-dot{display:inline-block;width:9px;height:9px;border-radius:50%;margin-right:5px}.strength-dot{background:#2346a0}.cardio-dot{background:#16834a}.grouped-chart{gap:5px}.grouped-chart .chart-col{min-width:24px;gap:4px}.bar-pair{height:100%;width:100%;display:flex;align-items:flex-end;justify-content:center;gap:3px}.bar-pair .chart-bar{width:9px;max-width:9px;min-height:0}.bar-pair .strength-bar{background:#2346a0}.bar-pair .cardio-bar{background:#16834a}.grouped-chart .chart-label{font-size:9px}.grouped-chart .chart-value{font-size:8px}
 .field{display:grid;gap:5px;margin:9px 0}.field label{font-size:13px;font-weight:650}.formgrid{display:grid;grid-template-columns:1fr 1fr;gap:8px}
 .event{padding:11px 0;border-top:1px solid var(--line);display:flex;gap:10px;justify-content:space-between}
 .priority{display:inline-block;font-size:11px;font-weight:700;border-radius:20px;padding:3px 8px;margin-top:5px}
@@ -45,7 +46,11 @@ input[type="date"],input[type="month"],input[type="time"]{-webkit-appearance:non
 </nav>
 <section id="routine" class="view">
  <div class="panel">
-  <div class="field date-field"><label for="selectedDate">Select date</label><input id="selectedDate" type="date"></div>
+  <div class="date-picker-row">
+   <button class="btn date-step" id="prevDate" aria-label="Previous day">‹</button>
+   <div class="field date-field"><label for="selectedDate">Select date</label><input id="selectedDate" type="date"></div>
+   <button class="btn date-step" id="nextDate" aria-label="Next day">›</button>
+  </div>
   <div class="headrow"><h2 id="daytitle"></h2><span class="muted" id="daycount"></span></div>
   <div class="track"><div class="fill" id="dayfill"></div></div>
   <div id="tasklist"></div>
@@ -78,7 +83,13 @@ input[type="date"],input[type="month"],input[type="time"]{-webkit-appearance:non
  </div>
  <div class="panel"><h3>Strength training</h3><div class="formgrid"><div class="metric"><strong id="strengthDone">0</strong><span>Completed sessions</span></div><div class="metric"><strong id="strengthSkipped">0</strong><span>Skipped sessions</span></div></div><div id="strengthSessions"></div></div>
  <div class="panel"><h3>Cardio</h3><div class="formgrid"><div class="metric"><strong id="cardioDone">0</strong><span>Completed sessions</span></div><div class="metric"><strong id="cardioSkipped">0</strong><span>Skipped sessions</span></div></div><div id="cardioSessions"></div></div>
- <div class="panel"><h3>Monthly training duration</h3><p class="muted">Total completed training time, in minutes, by month. Only sessions marked Completed are counted.</p><div id="trainingChart" class="chart" aria-label="Monthly training duration chart"></div><div class="muted" id="trainingChartNote"></div></div>
+ <div class="panel"><h3>Training progress</h3>
+  <p class="muted">Compare Strength Training and Cardio month by month.</p>
+  <div class="field compact"><label for="trainingChartMode">Show progress by</label><select id="trainingChartMode"><option value="duration">Training duration (minutes)</option><option value="sessions">Completed sessions</option></select></div>
+  <div class="chart-legend"><span><i class="legend-dot strength-dot"></i>Strength</span><span><i class="legend-dot cardio-dot"></i>Cardio</span></div>
+  <div id="trainingChart" class="chart grouped-chart" aria-label="Monthly strength and cardio progress chart"></div>
+  <div class="muted" id="trainingChartNote"></div>
+ </div>
 </section>
 <section id="stats" class="view hidden">
  <div class="panel"><h2>Monthly statistics</h2><div class="field"><label for="monthPick">Month to review</label><input type="month" id="monthPick"></div>
@@ -90,13 +101,13 @@ input[type="date"],input[type="month"],input[type="time"]{-webkit-appearance:non
 </main>
 <script>
 const schedule=[
+[["07:30–08:00","Wake up & morning routine"],["09:30–10:30","CSCS study"],["Workout","Long run · 60–90 min"]],
 [["07:30–08:00","Wake up & morning routine"],["09:00–11:00","CSCS study"],["Workout","Upper body strength · 90 min"]],
 [["07:30–08:00","Wake up & morning routine"],["09:00–10:00","CSCS study"],["Workout","Threshold run · 35–45 min"],["17:30–22:00","Work"]],
 [["07:30–08:00","Wake up & morning routine"],["09:00–10:15","CSCS study"],["Workout","Lower body strength · 90 min"],["13:00–15:30","Work"]],
 [["07:30–08:00","Wake up & morning routine"],["09:00–09:45","CSCS study"],["Workout","RowErg + SkiErg Zone 2 · 60 min"],["12:30–16:30","Work"],["18:00–20:00","Work"]],
 [["07:30–08:00","Wake up & morning routine"],["09:00–10:30","CSCS study"],["Workout","Full-body strength · 120 min"],["19:00–22:00","Work"]],
-[["07:30–08:00","Wake up & morning routine"],["09:30–11:00","CSCS study"],["Day","Recovery day · no structured training"]],
-[["07:30–08:00","Wake up & morning routine"],["09:30–10:30","CSCS study"],["Workout","Long run · 60–90 min"]]
+[["07:30–08:00","Wake up & morning routine"],["09:30–11:00","CSCS study"],["Day","Recovery day · no structured training"]]
 ];
 const names=["Sunday","Monday","Tuesday","Wednesday","Thursday","Friday","Saturday"];
 const chapters=Array.from({length:20},(_,i)=>({id:i+7,name:"Chapter "+(i+7)}));
@@ -180,15 +191,62 @@ function renderTraining(){
  }
  renderTrainingChart();
 }
-function renderTrainingChart(){const host=$("trainingChart");host.innerHTML="";const current=Number((($("trainingMonth").value||today.slice(0,7)).split("-")[0]));const months=Array.from({length:12},(_,i)=>String(i+1).padStart(2,"0"));const vals=months.map(mm=>{const rs=sessionRecords(current+"-"+mm);return rs.filter(r=>r.status==="done").reduce((sum,r)=>sum+r.duration,0)});const max=Math.max(60,...vals);vals.forEach((v,i)=>{const col=document.createElement("div");col.className="chart-col";const value=document.createElement("span");value.className="chart-value";value.textContent=v?String(v):"";const bar=document.createElement("div");bar.className="chart-bar";bar.style.height=(v/max*100)+"%";const label=document.createElement("span");label.className="chart-label";label.textContent=new Date(current,i,1).toLocaleDateString("en-GB",{month:"short"});col.append(value,bar,label);host.append(col)});$("trainingChartNote").textContent="Year " + current + " · Total: " + vals.reduce((a,b)=>a+b,0) + " min";}
+function renderTrainingChart(){
+ const host=$("trainingChart");host.innerHTML="";
+ const current=Number((($("trainingMonth").value||today.slice(0,7)).split("-")[0]));
+ const mode=$("trainingChartMode").value||"duration";
+ const months=Array.from({length:12},(_,i)=>String(i+1).padStart(2,"0"));
+ const values=months.map(mm=>{
+  const rs=sessionRecords(current+"-"+mm), completed=rs.filter(r=>r.status==="done");
+  const strength=completed.filter(r=>r.category==="strength"), cardio=completed.filter(r=>r.category==="cardio");
+  return {strength:mode==="duration"?strength.reduce((s,r)=>s+r.duration,0):strength.length,
+          cardio:mode==="duration"?cardio.reduce((s,r)=>s+r.duration,0):cardio.length};
+ });
+ const max=Math.max(1,...values.flatMap(v=>[v.strength,v.cardio]));
+ values.forEach((v,i)=>{
+  const col=document.createElement("div");col.className="chart-col";
+  const value=document.createElement("span");value.className="chart-value";value.textContent=(v.strength+v.cardio)?String(v.strength+v.cardio):"";
+  const pair=document.createElement("div");pair.className="bar-pair";
+  [["strength","strength-bar"],["cardio","cardio-bar"]].forEach(([key,cls])=>{
+   const bar=document.createElement("div");bar.className="chart-bar "+cls;
+   bar.style.height=(v[key]/max*100)+"%";bar.title=(key==="strength"?"Strength":"Cardio")+": "+v[key]+(mode==="duration"?" min":" sessions");pair.append(bar);
+  });
+  const label=document.createElement("span");label.className="chart-label";label.textContent=new Date(current,i,1).toLocaleDateString("en-GB",{month:"short"});
+  col.append(value,pair,label);host.append(col);
+ });
+ const totalStrength=values.reduce((s,v)=>s+v.strength,0),totalCardio=values.reduce((s,v)=>s+v.cardio,0);
+ $("trainingChartNote").textContent="Year "+current+" · Strength: "+totalStrength+(mode==="duration"?" min":" sessions")+" · Cardio: "+totalCardio+(mode==="duration"?" min":" sessions");
+}
 
-function renderStats(){let month=$("monthPick").value||today.slice(0,7),[y,m]=month.split("-").map(Number),days=new Date(y,m,0).getDate(),totDone=0,totPlan=0;let list=$("statsList");list.innerHTML="";
- let labels=[];schedule.forEach((tasks,day)=>tasks.forEach((t,i)=>{let planned=0,complete=0;for(let d=1;d<=days;d++){let dt=new Date(y,m-1,d);if(dt.getDay()===day){planned++;if(data.checks[iso(dt)+"-"+i])complete++}}labels.push({name:t[1],planned,complete})}));
- labels.forEach(x=>{totDone+=x.complete;totPlan+=x.planned;let pct=x.planned?Math.round(x.complete/x.planned*100):0;let row=document.createElement("div");row.className="statrow";let head=document.createElement("div");head.className="stathead";let name=document.createElement("strong");name.textContent=x.name;let val=document.createElement("span");val.textContent=x.complete+"/"+x.planned+" · "+pct+"%";head.append(name,val);let bar=document.createElement("div");bar.className="statbar";let fill=document.createElement("div");fill.style.width=pct+"%";bar.append(fill);row.append(head,bar);list.append(row)});
- $("totalDone").textContent=totDone;$("totalPlanned").textContent=totPlan}
+function activityCategory(title){
+ if(/wake up|morning routine/i.test(title)) return "Morning routine";
+ if(/cscs study/i.test(title)) return "Study";
+ if(/strength|upper body|lower body|full-body/i.test(title)) return "Strength training";
+ if(/run|rowing|ski|cardio|erg/i.test(title)) return "Cardio training";
+ if(/^work$/i.test(title)) return "Work";
+ if(/recovery day/i.test(title)) return "Recovery";
+ return title;
+}
+function renderStats(){
+ let month=$("monthPick").value||today.slice(0,7),[y,m]=month.split("-").map(Number),days=new Date(y,m,0).getDate(),totDone=0,totPlan=0;
+ let list=$("statsList");list.innerHTML="";let groups={};
+ schedule.forEach((tasks,day)=>tasks.forEach((t,i)=>{
+  const category=activityCategory(t[1]);if(!groups[category])groups[category]={planned:0,complete:0};
+  for(let d=1;d<=days;d++){let dt=new Date(y,m-1,d);if(dt.getDay()===day){groups[category].planned++;if(data.checks[iso(dt)+"-"+i])groups[category].complete++;}}
+ }));
+ Object.entries(groups).forEach(([name,x])=>{
+  totDone+=x.complete;totPlan+=x.planned;let pct=x.planned?Math.round(x.complete/x.planned*100):0;
+  let row=document.createElement("div");row.className="statrow";let head=document.createElement("div");head.className="stathead";
+  let label=document.createElement("strong");label.textContent=name;let val=document.createElement("span");val.textContent=x.complete+"/"+x.planned+" · "+pct+"%";
+  head.append(label,val);let bar=document.createElement("div");bar.className="statbar";let fill=document.createElement("div");fill.style.width=pct+"%";bar.append(fill);row.append(head,bar);list.append(row);
+ });
+ $("totalDone").textContent=totDone;$("totalPlanned").textContent=totPlan;
+}
 document.querySelectorAll(".tabs button").forEach(b=>b.onclick=()=>{document.querySelectorAll(".tabs button").forEach(x=>x.classList.toggle("active",x===b));document.querySelectorAll(".view").forEach(v=>v.classList.toggle("hidden",v.id!==b.dataset.tab));if(b.dataset.tab==="stats")renderStats();if(b.dataset.tab==="training")renderTraining()});
-$("selectedDate").onchange=renderRoutine;$("clearDay").onclick=()=>{let s=$("selectedDate").value;tasksFor(s).forEach((_,i)=>delete data.checks[s+"-"+i]);persist();renderRoutine();renderStats()};$("todayBtn").onclick=()=>{$("selectedDate").value=today;renderRoutine()};
-$("quickAddEvent").onclick=()=>{document.querySelector('[data-tab="events"]').click();$("eventDate").value=$("selectedDate").value;$("eventTitle").focus()};$("monthPick").onchange=renderStats;$("trainingMonth").value=today.slice(0,7);$("trainingMonth").onchange=renderTraining;
+$("selectedDate").onchange=renderRoutine;
+function shiftSelectedDate(days){const d=dateObj($("selectedDate").value||today);d.setDate(d.getDate()+days);$("selectedDate").value=iso(d);renderRoutine();}
+$("prevDate").onclick=()=>shiftSelectedDate(-1);$("nextDate").onclick=()=>shiftSelectedDate(1);$("clearDay").onclick=()=>{let s=$("selectedDate").value;tasksFor(s).forEach((_,i)=>delete data.checks[s+"-"+i]);persist();renderRoutine();renderStats()};$("todayBtn").onclick=()=>{$("selectedDate").value=today;renderRoutine()};
+$("quickAddEvent").onclick=()=>{document.querySelector('[data-tab="events"]').click();$("eventDate").value=$("selectedDate").value;$("eventTitle").focus()};$("monthPick").onchange=renderStats;$("trainingMonth").value=today.slice(0,7);$("trainingMonth").onchange=renderTraining;$("trainingChartMode").onchange=renderTrainingChart;
 renderRoutine();renderEvents();renderChapters();renderStats();renderTraining();
 if("serviceWorker"in navigator&&location.protocol.startsWith("http"))addEventListener("load",()=>navigator.serviceWorker.register("./sw.js").catch(()=>{}));
 </script></body></html>
