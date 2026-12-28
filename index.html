@@ -11,8 +11,7 @@
 *{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:16px -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}
 header{background:#172554;color:#fff;padding:20px 17px;padding-top:max(20px,env(safe-area-inset-top))}header h1{font-size:23px;margin:0 0 4px}header p{margin:0;color:#dbeafe;font-size:13px}
 main{max-width:720px;margin:auto;padding:14px 13px 42px}.tabs{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:5px;margin-bottom:13px}
-.tabs button{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;min-height:62px;padding:7px 3px;font-size:11px;line-height:1.15;white-space:nowrap}.tabs .tab-icon{font-size:20px;line-height:1;display:grid;place-items:center;width:30px;height:30px;border-radius:9px;font-weight:800}.tabs button[data-tab="routine"] .tab-icon{color:#2877c7;background:#e8f2ff}.tabs button[data-tab="events"] .tab-icon{color:#b66a16;background:#fff1df}.tabs button[data-tab="study"] .tab-icon{color:#7952b3;background:#f1eaff}.tabs button[data-tab="training"] .tab-icon{color:#21865a;background:#e4f6ec}.tabs button[data-tab="stats"] .tab-icon{color:#c04c72;background:#ffe9f0}.tabs button.active .tab-icon{filter:saturate(1.15)}@media(min-width:520px){.tabs button{flex-direction:row;gap:7px;min-height:46px;font-size:13px;padding:10px 6px}.tabs .tab-icon{font-size:17px}}
-.tabs button,.daynav button,.btn{border:1px solid var(--line);border-radius:11px;background:#fff;color:var(--ink);padding:10px 6px;font-weight:650;font-size:13px}
+.tabs button{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:5px;min-height:72px;padding:8px 3px;font-size:11px;line-height:1.15;white-space:nowrap;border:1px solid transparent;border-radius:14px;font-weight:700;box-shadow:0 2px 6px #1725540a}.tabs .tab-icon{font-size:23px;line-height:1;display:grid;place-items:center;width:32px;height:30px;font-weight:800}.tabs button[data-tab="routine"]{background:#e8f2ff;color:#205a9c;border-color:#cfe3ff}.tabs button[data-tab="events"]{background:#fff0df;color:#99500c;border-color:#ffdfb8}.tabs button[data-tab="study"]{background:#f1eaff;color:#6942a1;border-color:#dfd0ff}.tabs button[data-tab="training"]{background:#e4f6ec;color:#176b45;border-color:#c6ebd5}.tabs button[data-tab="stats"]{background:#ffe9f0;color:#a6385d;border-color:#ffd0df}.tabs button.active{filter:saturate(1.12);box-shadow:inset 0 0 0 2px currentColor,0 3px 8px #17255412}.tabs button.active,.daynav button.active{background:inherit;color:inherit;border-color:currentColor}@media(min-width:520px){.tabs button{flex-direction:row;gap:8px;min-height:54px;font-size:13px;padding:9px 6px}.tabs .tab-icon{font-size:22px}}.tabs button,.daynav button,.btn{border:1px solid var(--line);border-radius:11px;background:#fff;color:var(--ink);padding:10px 6px;font-weight:650;font-size:13px}
 .tabs button.active,.daynav button.active{background:var(--blue);color:#fff;border-color:var(--blue)}
 .panel{background:var(--card);border:1px solid var(--line);border-radius:17px;padding:15px;margin-bottom:12px;box-shadow:0 3px 14px #1725540a}
 h2{font-size:20px;margin:0}h3{font-size:16px;margin:0 0 10px}.muted{color:var(--muted);font-size:13px}
@@ -40,12 +39,14 @@ input[type="date"],input[type="month"],input[type="time"]{-webkit-appearance:non
 .statrow{padding:12px 0;border-top:1px solid var(--line)}.statrow:first-child{border-top:0}.stathead{display:flex;justify-content:space-between;gap:8px;font-size:14px}.statbar{height:7px;background:#e9edf5;border-radius:20px;margin-top:7px;overflow:hidden}.statbar div{height:100%;background:var(--blue)}
 .hidden{display:none!important}.hint{text-align:center;font-size:12px;color:var(--muted);margin:12px 5px}
 @media(max-width:390px){.tabs button{font-size:10px;padding:9px 1px}.formgrid{grid-template-columns:1fr 1fr}.training-summary{gap:5px}.training-summary .metric strong{font-size:16px}}
+
+.toast{position:fixed;left:50%;bottom:calc(22px + env(safe-area-inset-bottom));transform:translate(-50%,18px);z-index:9999;background:#176b45;color:#fff;padding:12px 18px;border-radius:14px;box-shadow:0 8px 26px #0002;font-size:14px;font-weight:700;opacity:0;pointer-events:none;transition:opacity .22s ease,transform .22s ease;max-width:calc(100vw - 32px);text-align:center}.toast.show{opacity:1;transform:translate(-50%,0)}
 </style></head>
 <body>
 <header><h1>My Planner</h1><p>“Small steps every day lead to big results.”</p></header>
 <main>
 <nav class="tabs" aria-label="Sections">
-<button data-tab="routine" class="active"><span class="tab-icon" aria-hidden="true">▦</span><span>Routine</span></button><button data-tab="events"><span class="tab-icon" aria-hidden="true">◷</span><span>Events</span></button><button data-tab="study"><span class="tab-icon" aria-hidden="true">▤</span><span>CSCS</span></button><button data-tab="training"><span class="tab-icon" aria-hidden="true">◆</span><span>Training</span></button><button data-tab="stats"><span class="tab-icon" aria-hidden="true">▥</span><span>Stats</span></button>
+<button data-tab="routine" class="active"><span class="tab-icon" aria-hidden="true">🗓️</span><span>Routine</span></button><button data-tab="events"><span class="tab-icon" aria-hidden="true">🎉</span><span>Events</span></button><button data-tab="study"><span class="tab-icon" aria-hidden="true">📚</span><span>CSCS</span></button><button data-tab="training"><span class="tab-icon" aria-hidden="true">🏋️</span><span>Training</span></button><button data-tab="stats"><span class="tab-icon" aria-hidden="true">📊</span><span>Stats</span></button>
 </nav>
 <section id="routine" class="view">
  <div class="panel">
@@ -173,8 +174,13 @@ function renderRoutine(){
    let title=document.createElement("div");title.className="tasktitle";title.textContent=item.title;
    let time=document.createElement("div");time.className="time";time.textContent=item.event.time||"Time not specified";
    if(item.event.notes){let note=document.createElement("div");note.className="time";note.textContent=item.event.notes;box.append(title,time,note)}else{box.append(title,time)}
+   const completed=!!item.event.completed;
+   if(completed){row.classList.add("done");title.classList.add("tasktitle");}
+   let controls=document.createElement("div");controls.style.display="flex";controls.style.alignItems="center";controls.style.gap="7px";
+   let cb=document.createElement("input");cb.type="checkbox";cb.checked=completed;cb.setAttribute("aria-label","Mark event as completed: "+item.title);cb.style.width="21px";cb.style.height="21px";cb.style.accentColor="var(--green)";
+   cb.onchange=()=>{const ev=data.events.find(e=>e.id===item.event.id);if(ev)ev.completed=cb.checked;persist();renderRoutine();renderEvents();};
    let del=document.createElement("button");del.className="btn danger";del.textContent="Delete";del.style.padding="6px 9px";del.onclick=()=>{data.events=data.events.filter(e=>e.id!==item.event.id);persist();renderRoutine();renderEvents()};
-   row.append(marker,box,del);
+   controls.append(cb,del);row.append(marker,box,controls);
   }
   $("tasklist").append(row);
  });
@@ -182,10 +188,28 @@ function renderRoutine(){
  $("dayfill").style.width=(done/tasks.length*100)+"%";
  renderDayEvents(s);
 }
-function eventCard(e,withDate){let row=document.createElement("div");row.className="event";let left=document.createElement("div"),title=document.createElement("div");title.className="eventtitle";title.textContent=e.title;let meta=document.createElement("div");meta.className="eventmeta";meta.textContent=(withDate?dateObj(e.date).toLocaleDateString("en-GB")+" · ":"")+(e.time||"Time not specified")+(e.notes?" · "+e.notes:"");let pr=document.createElement("span");pr.className="priority "+(e.priority||"medium");pr.textContent=(e.priority==="high"?"High priority":e.priority==="low"?"Low priority":"Medium priority");left.append(title,meta,pr);let actions=document.createElement("div");let del=document.createElement("button");del.className="btn danger";del.textContent="Delete";del.onclick=()=>{data.events=data.events.filter(x=>x.id!==e.id);persist();renderEvents();renderDayEvents($("selectedDate").value)};actions.append(del);row.append(left,actions);return row}
+function eventCard(e,withDate){
+ let row=document.createElement("div");row.className="event"+(e.completed?" done":"");
+ let left=document.createElement("div"),title=document.createElement("div");title.className="eventtitle"+(e.completed?" tasktitle":"");title.textContent=e.title;
+ let meta=document.createElement("div");meta.className="eventmeta";meta.textContent=(withDate?dateObj(e.date).toLocaleDateString("en-GB")+" · ":"")+(e.time||"Time not specified")+(e.notes?" · "+e.notes:"");
+ let pr=document.createElement("span");pr.className="priority "+(e.priority||"medium");pr.textContent=(e.priority==="high"?"High priority":e.priority==="low"?"Low priority":"Medium priority");
+ left.append(title,meta,pr);
+ let actions=document.createElement("div");actions.style.display="flex";actions.style.alignItems="center";actions.style.gap="7px";
+ let wrap=document.createElement("label");wrap.style.display="flex";wrap.style.alignItems="center";wrap.style.gap="4px";wrap.style.fontSize="11px";wrap.style.color="var(--muted)";
+ let cb=document.createElement("input");cb.type="checkbox";cb.checked=!!e.completed;cb.style.width="20px";cb.style.height="20px";cb.style.accentColor="var(--green)";cb.setAttribute("aria-label","Mark event as completed: "+e.title);
+ cb.onchange=()=>{const ev=data.events.find(x=>x.id===e.id);if(ev)ev.completed=cb.checked;persist();renderEvents();renderDayEvents($("selectedDate").value);renderRoutine();};
+ let doneLabel=document.createElement("span");doneLabel.textContent="Done";wrap.append(cb,doneLabel);
+ let del=document.createElement("button");del.className="btn danger";del.textContent="Delete";del.onclick=()=>{data.events=data.events.filter(x=>x.id!==e.id);persist();renderEvents();renderDayEvents($("selectedDate").value);renderRoutine()};
+ actions.append(wrap,del);row.append(left,actions);return row;
+}
 function renderDayEvents(s){let es=data.events.filter(e=>e.date===s).sort((a,b)=>(a.time||"").localeCompare(b.time||""));$("dayEvents").innerHTML="";if(!es.length){$("dayEvents").textContent="No events for this date.";return}es.forEach(e=>$("dayEvents").append(eventCard(e,false)))}
 function renderEvents(){let list=$("allEvents");list.innerHTML="";let es=[...data.events].sort((a,b)=>(a.date+a.time).localeCompare(b.date+b.time));if(!es.length){list.textContent="You have not added any events yet.";return}es.forEach(e=>list.append(eventCard(e,true)))}
-$("eventForm").onsubmit=e=>{e.preventDefault();data.events.push({id:String(Date.now()),title:$("eventTitle").value.trim(),date:$("eventDate").value,time:$("eventTime").value,priority:$("eventPriority").value,notes:$("eventNotes").value.trim()});persist();$("eventForm").reset();$("eventPriority").value="medium";$("eventDate").value=$("selectedDate").value||today;renderEvents();renderDayEvents($("selectedDate").value)};
+let toastTimer;
+function showToast(message){
+ const toast=$("toast");toast.textContent=message;toast.classList.add("show");
+ clearTimeout(toastTimer);toastTimer=setTimeout(()=>toast.classList.remove("show"),2600);
+}
+$("eventForm").onsubmit=e=>{e.preventDefault();data.events.push({id:String(Date.now()),title:$("eventTitle").value.trim(),date:$("eventDate").value,time:$("eventTime").value,priority:$("eventPriority").value,notes:$("eventNotes").value.trim()});persist();$("eventForm").reset();$("eventPriority").value="medium";$("eventDate").value=$("selectedDate").value||today;renderEvents();renderDayEvents($("selectedDate").value);showToast("Event added to your planner!");}
 function renderChapters(){let done=0,started=0,el=$("chapters");el.innerHTML="";chapters.forEach(c=>{let status=data.chapters[c.id]||"Not started";if(status==="Completed")done++;if(status==="In progress")started++;let row=document.createElement("div");row.className="chapter";let top=document.createElement("div");top.className="chaptertop";let label=document.createElement("strong");label.textContent=c.name;let sel=document.createElement("select");["Not started","In progress","Completed"].forEach(v=>{let o=document.createElement("option");o.value=v;o.textContent=v;sel.append(o)});sel.value=status;sel.onchange=()=>{data.chapters[c.id]=sel.value;persist();renderChapters()};top.append(label,sel);row.append(top);el.append(row)});$("chapterCount").textContent=done+" / 20 completed";$("chapterFill").style.width=(done/20*100)+"%"}
 
 function trainingMeta(title){
@@ -365,4 +389,4 @@ $("prevDate").onclick=()=>shiftSelectedDate(-1);$("nextDate").onclick=()=>shiftS
 $("quickAddEvent").onclick=()=>{document.querySelector('[data-tab="events"]').click();$("eventDate").value=$("selectedDate").value;$("eventTitle").focus()};$("monthPick").onchange=renderStats;$("trainingMonth").value=today.slice(0,7);$("trainingMonth").onchange=renderTraining;$("trainingChartMode").onchange=renderTrainingChart;
 renderRoutine();renderEvents();renderChapters();renderStats();renderTraining();
 if("serviceWorker"in navigator&&location.protocol.startsWith("http"))addEventListener("load",()=>navigator.serviceWorker.register("./sw.js").catch(()=>{}));
-</script></body></html>
+</script><div id="toast" class="toast" role="status" aria-live="polite"></div></body></html>
