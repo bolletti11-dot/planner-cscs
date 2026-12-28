@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<meta name="theme-color" content="#172554"><meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="theme-color" content="#174f49"><meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="default"><meta name="apple-mobile-web-app-title" content="My Planner">
 <link rel="manifest" href="manifest.webmanifest"><link rel="apple-touch-icon" href="icon-192.png">
 <title>My CSCS Planner</title>
@@ -74,6 +74,60 @@ input[type="date"],input[type="month"],input[type="time"]{-webkit-appearance:non
 .calendar-event:first-child{border-top:0}
 .calendar-event .priority{margin-top:5px}
 
+
+
+.routine-edit-row{display:grid;grid-template-columns:104px minmax(0,1fr) auto auto;gap:6px;align-items:center;padding:9px 0;border-top:1px solid var(--line)}
+.routine-edit-row input{padding:9px 6px;font-size:13px;min-width:0}
+.routine-edit-row .btn{padding:8px 9px;font-size:12px}
+@media(max-width:430px){.routine-edit-row{grid-template-columns:95px minmax(0,1fr);}.routine-edit-row .btn{grid-row:2}.routine-edit-row .btn:nth-last-child(2){grid-column:1}.routine-edit-row .btn:last-child{grid-column:2}}
+/* V17 dark appearance with petrol-green header */
+:root{color-scheme:dark;--ink:#f2f5f7;--muted:#b0bac6;--line:#343b46;--bg:#101317;--card:#1b2027;--blue:#8eb8ff;--green:#68d39b;--soft:#263140;--panel:#1b2027}
+body{background:var(--bg);color:var(--ink)}
+header{background:#174f49;color:#f5fffc}
+header p{color:#d1eee7}
+.app-header{background:#174f49}
+.menu-toggle{background:#ffffff1a;border-color:#ffffff55;color:#fff}
+.side-drawer{background:#1b2027;color:var(--ink);box-shadow:10px 0 35px #0008}
+.drawer-head{color:#eaf8f4}.drawer-close{background:#303943;color:#f2f5f7}
+.drawer-nav button{background:#252c35;color:#e8edf2;border-color:#39424d}
+.drawer-nav button[data-tab="routine"]{background:#21344b;color:#b8d7ff;border-color:#385779}
+.drawer-nav button[data-tab="events"]{background:#453323;color:#ffd2a2;border-color:#765333}
+.drawer-nav button[data-tab="study"]{background:#352b49;color:#d9c6ff;border-color:#59477b}
+.drawer-nav button[data-tab="training"]{background:#203c31;color:#b5edce;border-color:#37644f}
+.drawer-nav button[data-tab="stats"]{background:#462b37;color:#ffc4d8;border-color:#744457}
+.drawer-nav button[data-tab="calendar"]{background:#203b3d;color:#b8e7e8;border-color:#376568}
+.drawer-nav button[data-tab="routineEditor"]{background:#3b3a27;color:#eee6a8;border-color:#68643d}
+.panel{background:var(--card);border-color:var(--line);box-shadow:0 3px 14px #0003}
+.tabs button,.daynav button,.btn{background:#252c35;color:var(--ink);border-color:#3a424d}
+.btn.primary,.daynav button.active{background:#315f59;border-color:#4b8a80;color:#fff}
+input,textarea,select{background:#252c35;color:#f2f5f7;border-color:#4a5563;color-scheme:dark}
+input::placeholder,textarea::placeholder{color:#8995a3}
+.task,.event,.training-card,.chapter,.statrow,.workout-exercise{border-color:#343b46}
+.task.done .tasktitle{color:#8995a3}
+.track,.statbar{background:#343b46}
+.fill{background:#68d39b}
+.metric,.training-type{background:#252c35;border-color:#3a424d;color:var(--ink)}
+.workout-sheet{background:#1b2027;color:var(--ink)}
+.workout-section-note{background:#252c35;color:#e8edf2}
+.workout-code{background:#28384d;color:#b9d8ff}
+.workout-prescription{color:#bdc6d0}
+.routine-workout-link{color:#a9caff}
+.calendar-day{background:#252c35;color:var(--ink)}
+.calendar-day.selected{background:#263b57;border-color:#8eb8ff;color:#d9e8ff}
+.calendar-day.today .day-number{background:#e8f1ff;color:#1b2735}
+.calendar-weekday{color:#aeb8c4}
+.chapter-status-card.notstarted{background:#303943;color:#d2d9e1}
+.chapter-status-card.inprogress{background:#4a3b20;color:#ffdc91}
+.chapter-status-card.completed{background:#1f4634;color:#a9edc5}
+.pie-center{background:#1b2027}
+.priority.high{background:#512d30;color:#ffb4b0}.priority.medium{background:#4b3b20;color:#ffdc91}.priority.low{background:#1e4633;color:#a9edc5}
+.calendar-event{border-color:#343b46}
+.toast{background:#26333a;color:#f5fffc}
+.drawer-nav button.active{box-shadow:inset 0 0 0 2px currentColor}
+.workout-exercise.superset-group{background:#292f38;border:1px solid #3b424d;border-radius:12px;padding:12px;margin:8px 0}
+.workout-exercise.superset-group .workout-code{background:#3a414b;color:#f0f3f6}
+.legend-dot{vertical-align:middle}
+
 </style></head>
 <body>
 <header class="app-header"><div class="brand"><h1>My Planner</h1><p>“Small steps every day lead to big results.”</p></div><button id="menuToggle" class="menu-toggle" aria-label="Open navigation menu" aria-expanded="false">☰</button></header>
@@ -83,6 +137,7 @@ input[type="date"],input[type="month"],input[type="time"]{-webkit-appearance:non
  <nav class="drawer-nav" aria-label="Sections">
   <button data-tab="calendar"><span class="tab-icon">📅</span><span>Calendar</span></button>
   <button data-tab="routine" class="active"><span class="tab-icon">🗓️</span><span>Routine</span></button>
+  <button data-tab="routineEditor"><span class="tab-icon">⚙️</span><span>Edit Routine</span></button>
   <button data-tab="events"><span class="tab-icon">🎉</span><span>Events</span></button>
   <button data-tab="study"><span class="tab-icon">📚</span><span>CSCS</span></button>
   <button data-tab="training"><span class="tab-icon">🏋️</span><span>Training</span></button>
@@ -120,6 +175,24 @@ input[type="date"],input[type="month"],input[type="time"]{-webkit-appearance:non
   <div class="actions"><button class="btn" id="clearDay">Reset this day</button><button class="btn" id="todayBtn">Today</button></div>
  </div>
  <div class="panel"><div id="dayEvents" class="hidden"></div><button class="btn primary" id="quickAddEvent">+ Add event</button></div>
+</section>
+<section id="routineEditor" class="view hidden">
+ <div class="panel">
+  <div class="headrow"><h2>⚙️ Edit Routine</h2></div>
+  <p class="muted">Customize the recurring activities for each weekday. Changes will apply to that weekday going forward.</p>
+  <div class="field"><label for="routineDay">Choose weekday</label><select id="routineDay">
+   <option value="1">Monday</option><option value="2">Tuesday</option><option value="3">Wednesday</option><option value="4">Thursday</option><option value="5">Friday</option><option value="6">Saturday</option><option value="0">Sunday</option>
+  </select></div>
+  <div id="routineEditorList"></div>
+ </div>
+ <div class="panel">
+  <h3>Add recurring activity</h3>
+  <form id="routineAddForm">
+   <div class="formgrid"><div class="field"><label for="routineNewTime">Time</label><input id="routineNewTime" type="time" required></div><div class="field"><label for="routineNewTitle">Activity</label><input id="routineNewTitle" maxlength="90" placeholder="e.g. Reading" required></div></div>
+   <button class="btn primary" type="submit">Add to this weekday</button>
+  </form>
+  <div class="actions"><button class="btn" id="routineResetDay" type="button">Restore default weekday</button><button class="btn danger" id="routineResetAll" type="button">Restore all defaults</button></div>
+ </div>
 </section>
 <section id="events" class="view hidden">
  <div class="panel"><h2>New event</h2>
@@ -202,7 +275,38 @@ const today=iso(new Date());$("selectedDate").value=today;$("eventDate").value=t
 function persist(){localStorage.setItem(STORE,JSON.stringify(data))}
 function dateObj(s){return new Date(s+"T12:00:00")}
 function dow(s){return dateObj(s).getDay()}
-function tasksFor(s){return schedule[dow(s)]}
+function tasksFor(s){const day=dow(s);return (data.routineSchedule&&data.routineSchedule[day])?data.routineSchedule[day]:schedule[day]}
+
+function renderRoutineEditor(){
+ const day=Number($("routineDay").value);
+ const tasks=tasksFor(dateForWeekday(day));
+ const host=$("routineEditorList");host.innerHTML="";
+ if(!tasks.length){host.textContent="No recurring activities for this weekday yet.";}
+ tasks.forEach((task,index)=>{
+  const row=document.createElement("div");row.className="routine-edit-row";
+  const time=document.createElement("input");time.type="time";time.value=/^\d{2}:\d{2}$/.test(task[0])?task[0]:"";
+  const title=document.createElement("input");title.type="text";title.maxLength=90;title.value=task[1];
+  const save=document.createElement("button");save.className="btn";save.textContent="Save";
+  const del=document.createElement("button");del.className="btn danger";del.textContent="Delete";
+  save.onclick=()=>{const list=editableRoutineDay(day);list[index]=[time.value||task[0],title.value.trim()||task[1]];persist();renderRoutineEditor();renderRoutine();};
+  del.onclick=()=>{const list=editableRoutineDay(day);list.splice(index,1);persist();renderRoutineEditor();renderRoutine();};
+  row.append(time,title,save,del);host.append(row);
+ });
+}
+function dateForWeekday(day){const d=new Date();const diff=(day-d.getDay()+7)%7;d.setDate(d.getDate()+diff);return iso(d);}
+function editableRoutineDay(day){
+ if(!data.routineSchedule)data.routineSchedule={};
+ if(!data.routineSchedule[day])data.routineSchedule[day]=schedule[day].map(t=>[t[0],t[1]]);
+ return data.routineSchedule[day];
+}
+$("routineDay").onchange=renderRoutineEditor;
+$("routineAddForm").onsubmit=e=>{
+ e.preventDefault();const day=Number($("routineDay").value),time=$("routineNewTime").value,title=$("routineNewTitle").value.trim();
+ if(!title)return;editableRoutineDay(day).push([time||"Anytime",title]);persist();$("routineNewTitle").value="";$("routineNewTime").value="";renderRoutineEditor();renderRoutine();
+};
+$("routineResetDay").onclick=()=>{const day=Number($("routineDay").value);if(data.routineSchedule)delete data.routineSchedule[day];persist();renderRoutineEditor();renderRoutine();};
+$("routineResetAll").onclick=()=>{delete data.routineSchedule;persist();renderRoutineEditor();renderRoutine();};
+
 function renderRoutine(){
  const s=$("selectedDate").value||today, tasks=tasksFor(s);
  $("daytitle").textContent=names[dow(s)]+" · "+dateObj(s).toLocaleDateString("en-GB",{day:"numeric",month:"long",year:"numeric"});
@@ -334,8 +438,9 @@ function renderWorkoutContent(type,week){
  if(cardio){const note=document.createElement("div");note.className="workout-section-note";note.textContent=cardio.title+" — "+cardio.details;host.append(note);return;}
  if(!plan)return;
  const intro=document.createElement("div");intro.className="workout-section-note";intro.textContent=plan.title+" · Cycle week "+(week+1)+" of 5";host.append(intro);
+ const groupCounts={};plan.exercises.forEach(ex=>{const m=String(ex.code||"").match(/^([A-Za-z]+)/);if(m)groupCounts[m[1]]=(groupCounts[m[1]]||0)+1;});
  plan.exercises.forEach((ex,index)=>{
-  const row=document.createElement("div");row.className="workout-exercise";
+  const row=document.createElement("div");const codeGroup=String(ex.code||"").match(/^([A-Za-z]+)/);row.className="workout-exercise"+(codeGroup&&groupCounts[codeGroup[1]]>1?" superset-group":"");
   const head=document.createElement("div");head.className="workout-exercise-head";
   const code=document.createElement("span");code.className="workout-code";code.textContent=ex.code||"";
   const name=document.createElement("span");name.className="workout-exercise-name";name.textContent=ex.name;
@@ -528,12 +633,13 @@ document.querySelectorAll(".drawer-nav button").forEach(b=>b.onclick=()=>{
  if(b.dataset.tab==="stats")renderStats();
  if(b.dataset.tab==="training")renderTraining();
  if(b.dataset.tab==="calendar")renderCalendar();
+ if(b.dataset.tab==="routineEditor")renderRoutineEditor();
 });
 
 $("selectedDate").onchange=renderRoutine;
 function shiftSelectedDate(days){const d=dateObj($("selectedDate").value||today);d.setDate(d.getDate()+days);$("selectedDate").value=iso(d);renderRoutine();}
 $("prevDate").onclick=()=>shiftSelectedDate(-1);$("nextDate").onclick=()=>shiftSelectedDate(1);$("clearDay").onclick=()=>{let s=$("selectedDate").value;tasksFor(s).forEach((_,i)=>delete data.checks[s+"-"+i]);persist();renderRoutine();renderStats()};$("todayBtn").onclick=()=>{$("selectedDate").value=today;renderRoutine()};
 $("quickAddEvent").onclick=()=>{document.querySelector('[data-tab="events"]').click();$("eventDate").value=$("selectedDate").value;$("eventTitle").focus()};$("monthPick").onchange=renderStats;$("trainingMonth").value=today.slice(0,7);$("trainingMonth").onchange=renderTraining;$("trainingChartMode").onchange=renderTrainingChart;
-renderRoutine();renderEvents();renderChapters();renderStats();renderTraining();renderCalendar();
+renderRoutine();renderEvents();renderChapters();renderStats();renderTraining();renderCalendar();renderRoutineEditor();
 if("serviceWorker"in navigator&&location.protocol.startsWith("http"))addEventListener("load",()=>navigator.serviceWorker.register("./sw.js").catch(()=>{}));
 </script><div id="toast" class="toast" role="status" aria-live="polite"></div></body></html>
