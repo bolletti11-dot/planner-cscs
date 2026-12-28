@@ -1,0 +1,83 @@
+<!doctype html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#172554">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="apple-mobile-web-app-title" content="Planner">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="icon-192.png">
+<title>Planner settimanale</title>
+<style>
+:root{color-scheme:light;--ink:#172033;--muted:#667085;--line:#e5e7eb;--bg:#f4f6fb;--card:#fff;--blue:#2346a0;--green:#16834a}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:16px -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}
+header{background:#172554;color:white;padding:22px 18px 18px;padding-top:max(22px,env(safe-area-inset-top));}
+header h1{font-size:23px;margin:0 0 5px}header p{margin:0;color:#dbeafe;font-size:14px}
+main{max-width:680px;margin:auto;padding:16px 14px 40px}
+.daynav{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:5px;margin-bottom:15px}
+.daynav button{border:1px solid var(--line);border-radius:11px;background:white;padding:10px 0;color:var(--ink);font-weight:650;font-size:13px}
+.daynav button.active{background:var(--blue);color:white;border-color:var(--blue)}
+.panel{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:17px;box-shadow:0 3px 14px #1725540a}
+.panelhead{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:12px}
+h2{font-size:21px;margin:0}.count{font-size:13px;color:var(--muted);white-space:nowrap}
+.track{height:7px;background:#e9edf5;border-radius:20px;overflow:hidden;margin-bottom:15px}.fill{height:100%;width:0;background:var(--green);transition:width .2s}
+.task{display:flex;align-items:flex-start;gap:12px;padding:14px 0;border-top:1px solid var(--line)}
+.task:first-of-type{border-top:0}.task input{width:22px;height:22px;margin:1px 0 0;accent-color:var(--green);flex:none}
+.tasktext{min-width:0;flex:1}.tasktitle{font-weight:650;line-height:1.35}.time{font-size:13px;color:var(--muted);margin-top:4px}
+.task.done .tasktitle{text-decoration:line-through;color:#8992a3}
+.actions{display:flex;gap:9px;margin-top:16px}.actions button{border:1px solid var(--line);border-radius:11px;padding:11px 13px;background:white;font-weight:600;color:var(--ink)}
+.tip{font-size:12px;color:var(--muted);text-align:center;margin:15px 4px 0}
+@media(max-width:370px){.daynav{gap:3px}.daynav button{font-size:11px;padding:9px 0}}
+</style>
+</head>
+<body>
+<header><h1>Il mio planner</h1><p>Studio CSCS · Allenamento · Lavoro · Recupero</p></header>
+<main>
+<nav class="daynav" id="daynav" aria-label="Giorni della settimana"></nav>
+<section class="panel">
+ <div class="panelhead"><h2 id="daytitle">Lunedì</h2><span class="count" id="count"></span></div>
+ <div class="track"><div class="fill" id="fill"></div></div>
+ <div id="tasks"></div>
+ <div class="actions"><button id="reset">Azzera il giorno</button><button id="today">Vai a oggi</button></div>
+</section>
+<p class="tip">Le spunte vengono salvate su questo dispositivo.</p>
+</main>
+<script>
+const days=[
+{name:"Lunedì",short:"Lun",tasks:[["07:30–08:00","Sveglia e routine mattutina"],["09:00–11:00","Studio CSCS"],["Allenamento","Upper body – palestra, 90 min"],["Resto della giornata","Recupero e tempo libero"]]},
+{name:"Martedì",short:"Mar",tasks:[["07:30–08:00","Sveglia e routine mattutina"],["09:00–10:00","Studio CSCS"],["Allenamento","Corsa a soglia – 35–45 min"],["17:30–22:00","Lavoro"]]},
+{name:"Mercoledì",short:"Mer",tasks:[["07:30–08:00","Sveglia e routine mattutina"],["09:00–10:15","Studio CSCS"],["Allenamento","Lower body – palestra, 90 min"],["13:00–15:30","Lavoro"]]},
+{name:"Giovedì",short:"Gio",tasks:[["07:30–08:00","Sveglia e routine mattutina"],["09:00–09:45","Studio CSCS"],["Allenamento","RowErg + SkiErg Zone 2 – 60 min"],["12:30–16:30","Lavoro"],["18:00–20:00","Lavoro"]]},
+{name:"Venerdì",short:"Ven",tasks:[["07:30–08:00","Sveglia e routine mattutina"],["09:00–10:30","Studio CSCS"],["Allenamento","Full body – palestra, 2 ore"],["19:00–22:00","Lavoro"]]},
+{name:"Sabato",short:"Sab",tasks:[["07:30–08:00","Sveglia e routine mattutina"],["09:30–11:00","Studio CSCS"],["Giornata","Recupero, senza allenamento strutturato"]]},
+{name:"Domenica",short:"Dom",tasks:[["07:30–08:00","Sveglia e routine mattutina"],["09:30–10:30","Studio CSCS"],["Allenamento","Corsa lunga – 60–90 min"],["Resto della giornata","Recupero"]]}
+];
+let selected=(new Date().getDay()+6)%7;
+const storageKey="planner-cscs-checks-v1";
+let checks={};try{checks=JSON.parse(localStorage.getItem(storageKey)||"{}")}catch(e){}
+const nav=document.getElementById("daynav"),tasksEl=document.getElementById("tasks");
+function save(){try{localStorage.setItem(storageKey,JSON.stringify(checks))}catch(e){}}
+function render(){
+ nav.innerHTML="";
+ days.forEach((d,i)=>{const b=document.createElement("button");b.textContent=d.short;b.className=i===selected?"active":"";b.setAttribute("aria-label",d.name);b.onclick=()=>{selected=i;render()};nav.appendChild(b)});
+ const day=days[selected];document.getElementById("daytitle").textContent=day.name;tasksEl.innerHTML="";
+ let complete=0;
+ day.tasks.forEach((t,i)=>{const id=selected+"-"+i;const done=!!checks[id];if(done)complete++;
+ const row=document.createElement("label");row.className="task"+(done?" done":"");
+ const cb=document.createElement("input");cb.type="checkbox";cb.checked=done;cb.onchange=()=>{checks[id]=cb.checked;save();render()};
+ const content=document.createElement("div");content.className="tasktext";
+ const title=document.createElement("div");title.className="tasktitle";title.textContent=t[1];
+ const time=document.createElement("div");time.className="time";time.textContent=t[0];
+ content.append(title,time);row.append(cb,content);tasksEl.appendChild(row);
+ });
+ document.getElementById("count").textContent=complete+" / "+day.tasks.length+" completate";
+ document.getElementById("fill").style.width=(complete/day.tasks.length*100)+"%";
+}
+document.getElementById("reset").onclick=()=>{days[selected].tasks.forEach((_,i)=>delete checks[selected+"-"+i]);save();render()};
+document.getElementById("today").onclick=()=>{selected=(new Date().getDay()+6)%7;render()};
+render();
+if("serviceWorker" in navigator && location.protocol.startsWith("http"))window.addEventListener("load",()=>navigator.serviceWorker.register("./sw.js").catch(()=>{}));
+</script>
+</body></html>
